@@ -1,0 +1,277 @@
+{
+	"sheets": [
+		{
+			"name": "levels",
+			"columns": [
+				{
+					"name": "id",
+					"typeStr": "0"
+				},
+				{
+					"name": "width",
+					"typeStr": "3"
+				},
+				{
+					"name": "height",
+					"typeStr": "3"
+				},
+				{
+					"typeStr": "1",
+					"name": "className"
+				},
+				{
+					"name": "props",
+					"typeStr": "16"
+				},
+				{
+					"name": "tileProps",
+					"typeStr": "8"
+				},
+				{
+					"name": "layers",
+					"typeStr": "8"
+				},
+				{
+					"typeStr": "12:floor",
+					"name": "floor",
+					"display": null
+				},
+				{
+					"typeStr": "12:objects",
+					"name": "objects"
+				}
+			],
+			"lines": [
+				{
+					"id": "level00",
+					"width": 12,
+					"height": 9,
+					"tileProps": [],
+					"layers": [],
+					"props": {
+						"tileSize": 100,
+						"layers": [
+							{
+								"l": "floor",
+								"p": {
+									"alpha": 1
+								}
+							},
+							{
+								"l": "objects",
+								"p": {
+									"alpha": 1
+								}
+							}
+						]
+					},
+					"floor": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQECAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB",
+					"objects": "AAAAAAAAAAAAAAAAAAEAAAIAAAAAAAIAAAAABAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"className": ""
+				}
+			],
+			"separators": [],
+			"props": {
+				"level": {
+					"tileSets": {}
+				}
+			}
+		},
+		{
+			"name": "levels@tileProps",
+			"props": {
+				"hide": true
+			},
+			"separators": [],
+			"lines": [],
+			"columns": []
+		},
+		{
+			"name": "levels@layers",
+			"props": {
+				"hide": true
+			},
+			"separators": [],
+			"lines": [],
+			"columns": [
+				{
+					"name": "name",
+					"typeStr": "1"
+				},
+				{
+					"name": "data",
+					"typeStr": "15"
+				}
+			]
+		},
+		{
+			"name": "objects",
+			"columns": [
+				{
+					"typeStr": "0",
+					"name": "id"
+				},
+				{
+					"typeStr": "14",
+					"name": "tile",
+					"display": null
+				},
+				{
+					"typeStr": "1",
+					"name": "className",
+					"display": null
+				}
+			],
+			"lines": [
+				{
+					"id": "Void",
+					"tile": {
+						"file": "tileset.png",
+						"size": 100,
+						"x": 0,
+						"y": 0
+					},
+					"className": ""
+				},
+				{
+					"id": "Player",
+					"tile": {
+						"file": "tileset.png",
+						"size": 100,
+						"x": 1,
+						"y": 0
+					},
+					"className": "Player"
+				},
+				{
+					"id": "PlayerReceiver",
+					"className": "PlayerReceiver",
+					"tile": {
+						"file": "tileset.png",
+						"size": 100,
+						"x": 6,
+						"y": 0
+					}
+				},
+				{
+					"id": "Block",
+					"tile": {
+						"file": "tileset.png",
+						"size": 100,
+						"x": 2,
+						"y": 0
+					},
+					"className": "Block"
+				},
+				{
+					"id": "Wall",
+					"tile": {
+						"file": "tileset.png",
+						"size": 100,
+						"x": 3,
+						"y": 0
+					},
+					"className": "Wall"
+				},
+				{
+					"id": "Transmitter",
+					"className": "",
+					"tile": {
+						"file": "tileset.png",
+						"size": 100,
+						"x": 4,
+						"y": 0
+					}
+				},
+				{
+					"id": "Noiser",
+					"className": "",
+					"tile": {
+						"file": "tileset.png",
+						"size": 100,
+						"x": 5,
+						"y": 0
+					}
+				}
+			],
+			"separators": [],
+			"props": {}
+		},
+		{
+			"name": "floor",
+			"columns": [
+				{
+					"typeStr": "0",
+					"name": "id",
+					"display": null
+				},
+				{
+					"typeStr": "14",
+					"name": "tile",
+					"display": null
+				},
+				{
+					"typeStr": "1",
+					"name": "className",
+					"display": null
+				}
+			],
+			"lines": [
+				{
+					"id": "Hole",
+					"tile": {
+						"file": "floor.png",
+						"size": 100,
+						"x": 0,
+						"y": 0
+					},
+					"className": "Hole"
+				},
+				{
+					"id": "Basic",
+					"tile": {
+						"file": "floor.png",
+						"size": 100,
+						"x": 1,
+						"y": 0
+					},
+					"className": "Basic"
+				},
+				{
+					"id": "Goal",
+					"tile": {
+						"file": "floor.png",
+						"size": 100,
+						"x": 4,
+						"y": 0
+					},
+					"className": "Goal"
+				},
+				{
+					"id": "Fragile",
+					"tile": {
+						"file": "floor.png",
+						"size": 100,
+						"x": 2,
+						"y": 0
+					},
+					"className": "Fragile"
+				},
+				{
+					"id": "Button",
+					"className": "Button",
+					"tile": {
+						"file": "floor.png",
+						"size": 100,
+						"x": 6,
+						"y": 0
+					}
+				}
+			],
+			"separators": [],
+			"props": {}
+		}
+	],
+	"customTypes": [],
+	"compress": false
+}
