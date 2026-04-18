@@ -323,10 +323,7 @@ class Grid
     public function GetObjects(x:Int, y:Int, z:Int):Array<ObjectEntity>
     {
         if(x < 0 || x >= width || y < 0 || y >= length || z < 0 || z >= height)
-        {
-            throw Exception;
             return [];
-        }
 
         return objects.filter(a -> a.x == x && a.y == y && a.z == z);
     }

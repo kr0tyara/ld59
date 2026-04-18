@@ -6,7 +6,7 @@ import avatars.objects.PlayerAvatar;
 class Player extends ObjectEntity
 {
     public var sendsSignal:Bool;
-    public var radius:Int = 3;
+    public var radius:Int = 2;
 
     @:history
     public var controllable:Bool;

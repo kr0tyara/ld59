@@ -22,8 +22,10 @@ class PlayerAvatar extends ObjectAvatar
         spriteContainer.removeChildren();
 
         aura = new Graphics();
-        aura.lineStyle(5, 0x3366FF, .5);
+        aura.lineStyle(5, 0x3366FF, 1);
+        aura.beginFill(0x3366FF, 0.15);
         aura.drawRect(-player.radius * LevelAvatar.PixelsPerTile, -player.radius * LevelAvatar.PixelsPerTile, (player.radius * 2 + 1) * LevelAvatar.PixelsPerTile, (player.radius * 2 + 1) * LevelAvatar.PixelsPerTile);
+        aura.endFill();
         spriteContainer.addChild(aura);
         aura.visible = player.sendsSignal;
 

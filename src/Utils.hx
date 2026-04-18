@@ -13,6 +13,15 @@ class Utils
         return nextIndex;
     }
 
+    public static inline function Sign(value:Float)
+    {
+        if(value < 0)
+            return -1;
+        if(value > 0)
+            return 1;
+        return 0;
+    }
+
     public static inline function Clamp(value:Float, min:Float, max:Float)
     {
         return Math.min(Math.max(value, min), max);
