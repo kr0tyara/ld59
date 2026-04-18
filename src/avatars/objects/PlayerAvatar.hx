@@ -30,11 +30,13 @@ class PlayerAvatar extends ObjectAvatar
         spriteContainer.addChild(aura);
         aura.visible = signal.sendsSignal;
 
-        anim = new Anim();
+        anim = new Anim(Main.sheet.McBig.frames);
+        anim.scale(.75);
         anim.currentFrame = 0;
+        anim.pause = true;
         anim.speed = 4;
-        anim.x = -2;
-        anim.y = -84;
+        anim.x = -2 * 1.5;
+        anim.y = -18 * 1.5;
         spriteContainer.addChild(anim);
     
         Update();
@@ -42,6 +44,5 @@ class PlayerAvatar extends ObjectAvatar
 
     public override function Update()
     {
-        anim.play((signal.sendsSignal ? Main.sheet.GuySender : signal.hasSignal ? Main.sheet.Guy : Main.sheet.GuyCopy).frames);
     }
 }

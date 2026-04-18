@@ -1,6 +1,6 @@
 package entities.objects;
 
-import avatars.objects.PlayerAvatar;
+import avatars.objects.PlayerReceiverAvatar;
 
 class PlayerReceiver extends SignalObject
 {
@@ -8,7 +8,7 @@ class PlayerReceiver extends SignalObject
     {
         super(Data.ObjectsKind.PlayerReceiver);
         
-        avatarClass = PlayerAvatar;
+        avatarClass = PlayerReceiverAvatar;
         sendsSignal = false;
         hasSignal = false;
     }

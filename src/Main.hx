@@ -49,6 +49,8 @@ class Main extends hxd.App
         font = hxd.Res.fonts.font.toFont();
         font.resizeTo(50);
 
+        s2d.defaultSmooth = true;
+
         saveManager = new SaveManager();
         inputManager = new InputManager();
 

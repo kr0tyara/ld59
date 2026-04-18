@@ -1,0 +1,35 @@
+﻿{"frames": [
+
+{
+	"filename": "ChBig0000",
+	"frame": {"x":150,"y":0,"w":141,"h":171},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":141,"h":171},
+	"sourceSize": {"w":141,"h":171}
+}
+,{
+	"filename": "ChBig0001",
+	"frame": {"x":293,"y":0,"w":141,"h":171},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":141,"h":171},
+	"sourceSize": {"w":141,"h":171}
+}
+,{
+	"filename": "McBig0000",
+	"frame": {"x":0,"y":0,"w":148,"h":181},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":148,"h":181},
+	"sourceSize": {"w":148,"h":181}
+}],
+"meta": {
+	"app": "Adobe Animate",
+	"version": "18.0.1.115",
+	"image": "sheet2.png",
+	"format": "RGBA8888",
+	"size": {"w":512,"h":512},
+	"scale": "1"
+}
+}
