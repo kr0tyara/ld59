@@ -98,21 +98,7 @@ class Level extends h2d.Object
             var madeAnything = false;
 
             var sortedPlayers = grid.SortByDirection(dirX, dirY);
-
-            var senders = sortedPlayers.filter(a -> a.sendsSignal);
-            var controllable = sortedPlayers.filter(a -> {
-                if(a.sendsSignal)
-                    return true;
-
-                for(b in senders)
-                {
-                    trace(Math.abs(a.x - b.x), Math.abs(a.y - b.y), b.radius);
-                    if(Math.abs(a.x - b.x) <= b.radius && Math.abs(a.y - b.y) <= b.radius)
-                        return true;
-                }
-
-                return false;
-            });
+            var controllable = sortedPlayers.filter(a -> a.controllable);
 
             for(player in controllable)
             {
@@ -122,7 +108,7 @@ class Level extends h2d.Object
             }
 
             if(madeAnything)
-                grid.OnMovementEnd(madeAnything);
+                grid.OnMovementEnd(true);
         }
     }
 

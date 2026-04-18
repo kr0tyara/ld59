@@ -27,9 +27,9 @@ class PlayerAvatar extends ObjectAvatar
         spriteContainer.addChild(aura);
         aura.visible = player.sendsSignal;
 
-        var sheet = (player.sendsSignal ? Main.sheet.Guy : Main.sheet.GuyCopy);
+        var sheet = (player.controllable ? Main.sheet.Guy : Main.sheet.GuyCopy);
 
-        anim = new Anim(sheet.frames);
+        anim = new Anim();
         anim.currentFrame = 0;
         anim.speed = 4;
         anim.x = -2;
@@ -37,5 +37,10 @@ class PlayerAvatar extends ObjectAvatar
         spriteContainer.addChild(anim);
     
         Update();
+    }
+
+    public override function Update()
+    {
+        anim.play((player.sendsSignal ? Main.sheet.GuySender : player.controllable ? Main.sheet.Guy : Main.sheet.GuyCopy).frames);
     }
 }

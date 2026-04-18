@@ -44,7 +44,7 @@ class Grid
         DecodeLevel();
 
         Game.history.Initialize(this);
-        Game.history.MakeState();
+        OnMovementEnd(true);
     }
     
     private function DecodeLevel()
@@ -264,14 +264,14 @@ class Grid
         return true;
     }
 
-    public function OnMovementEnd(madeAnything:Bool)
+    public function OnMovementEnd(makeState:Bool)
     {
         for(entity in allEntities)
-        {
             entity.OnTick();
-        }
         
-        Game.history.MakeState();
+        if(makeState)
+            Game.history.MakeState();
+
         CheckLevelCompletion();
     }
 
@@ -307,7 +307,7 @@ class Grid
         for(goal in goals)
         {
             var object = GetObject(goal.x, goal.y, goal.z);
-            if(object == null || object.kind != Data.ObjectsKind.Block)
+            if(object == null || !(object is Player))
             {
                 won = false;
                 break;

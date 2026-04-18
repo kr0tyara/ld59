@@ -115,6 +115,8 @@ class History
     {
         for(state in states[currentState])
             state.entity.ApplyState(state.state);
+        
+        //Level.grid.OnMovementEnd(false);
 
         Game.ui.Refresh();
     }
@@ -151,6 +153,7 @@ class History
         for(state in states[0])
             state.entity.ApplyState(state.state);
 
+        //Level.grid.OnMovementEnd(false);
         MakeState(true);
     }
 }
