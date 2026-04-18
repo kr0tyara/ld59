@@ -12,6 +12,7 @@ class SignalObject extends ObjectEntity
     public function new(kind)
     {
         super(kind);
+        hasSignal = false;
     }
 
     public override function OnTick()
@@ -32,6 +33,9 @@ class SignalObject extends ObjectEntity
             return true;
         });
 
+        if(senders.filter(a -> a is Noiser).length > 0)
+            hasSignal = false;
+        else
         if(senders.length > 0)
             hasSignal = true;
         else

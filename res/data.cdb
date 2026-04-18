@@ -238,8 +238,62 @@
 					"className": "",
 					"tileProps": [],
 					"layers": [],
-					"floor": "AQEBAQAAAAABAQIBAAAAAAEBAQEAAQIBAAAAAAABAQEAAQEBAAEBAQABAQEAAAAAAAEBAQABAQEAAQEBAQAAAA==",
-					"objects": "AAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAQAAAAAAAAAAAAAABQAAAAAAAAAAAA==",
+					"floor": "AQEBAQAAAAABAQIBAAAAAAEBAQEAAQIAAAAAAAABAQAAAQEBAAEBAQABAQEAAAAAAAEBAQEAAQAAAQEBAQAAAA==",
+					"objects": "AAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAQAAAAAAAAAAAAAABQAAAAAAAAAAAA==",
+					"props": {
+						"tileSize": 100,
+						"layers": [
+							{
+								"l": "floor",
+								"p": {
+									"alpha": 1
+								}
+							},
+							{
+								"l": "objects",
+								"p": {
+									"alpha": 1
+								}
+							}
+						]
+					}
+				},
+				{
+					"id": "level08",
+					"width": 9,
+					"height": 7,
+					"className": "",
+					"tileProps": [],
+					"layers": [],
+					"floor": "AQEBAQAAAAAAAQEBAQAAAAAAAQEBAQABAAABAgEAAAACAAABAAABAQEBAAABAAABAQEBAAABAAABAQEBAAAC",
+					"objects": "AAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAACAAAAAAAAAAAABQAAAAAAAAAAAAAAAAAA",
+					"props": {
+						"tileSize": 100,
+						"layers": [
+							{
+								"l": "floor",
+								"p": {
+									"alpha": 1
+								}
+							},
+							{
+								"l": "objects",
+								"p": {
+									"alpha": 1
+								}
+							}
+						]
+					}
+				},
+				{
+					"id": "level09",
+					"width": 8,
+					"height": 7,
+					"className": "",
+					"tileProps": [],
+					"layers": [],
+					"floor": "AAAAAAAAAAAAAQEBAQIBAAABAQEBAQIAAAEBAQEBAQAAAQEBAQEBAAAAAQEBAQAAAAAAAAAAAAA=",
+					"objects": "AAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAA=",
 					"props": {
 						"tileSize": 100,
 						"layers": [
@@ -374,7 +428,7 @@
 				},
 				{
 					"id": "Noiser",
-					"className": "",
+					"className": "Noiser",
 					"tile": {
 						"file": "tileset.png",
 						"size": 100,
