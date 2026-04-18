@@ -2,13 +2,12 @@ package entities.objects;
 
 import avatars.objects.TransmitterAvatar;
 
-class Transmitter extends ObjectEntity
+class Transmitter extends SignalObject
 {
-    public var radius:Int = 2;
-
-    public function new(kind = Data.ObjectsKind.Player)
+    public function new()
     {
-        super(kind);
+        super(Data.ObjectsKind.Transmitter);
+        sendsSignal = true;
         avatarClass = TransmitterAvatar;
     }
 }

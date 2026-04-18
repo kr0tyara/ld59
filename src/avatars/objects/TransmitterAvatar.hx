@@ -28,7 +28,7 @@ class TransmitterAvatar extends ObjectAvatar
         aura.endFill();
         spriteContainer.addChild(aura);
 
-        anim = new Anim(Main.sheet.Transmitter.frames);
+        anim = new Anim();
         anim.currentFrame = 0;
         anim.speed = 4;
         anim.x = -2;
@@ -36,5 +36,11 @@ class TransmitterAvatar extends ObjectAvatar
         spriteContainer.addChild(anim);
     
         Update();
+    }
+
+    public override function Update()
+    {
+        anim.play([Main.sheet.Transmitter.frames[transmitter.hasSignal ? 1 : 0]]);
+        aura.visible = transmitter.hasSignal;
     }
 }

@@ -1,7 +1,9 @@
+import entities.objects.SignalObject;
 import entities.floors.Goal;
 import entities.floors.FloorEntity;
 import entities.objects.ObjectEntity;
 import entities.objects.Player;
+import entities.objects.PlayerReceiver;
 import haxe.Exception;
 import haxe.ds.Vector;
 import entities.BaseEntity;
@@ -15,7 +17,7 @@ class Grid
 {
     public var allEntities:Array<BaseEntity>;
     
-    public var players:Array<Player>;
+    public var signals:Array<SignalObject>;
     public var goals:Array<Goal>;
 
     private var floors:Array<FloorEntity>;
@@ -51,8 +53,8 @@ class Grid
     {
         allEntities = new Array<BaseEntity>();
 
-        players = new Array<Player>();
         goals = new Array<Goal>();
+        signals = new Array<SignalObject>();
 
         var objects = levelData.objects.decode(Data.objects.all);
         for(i in 0...objects.length)
@@ -61,8 +63,8 @@ class Grid
             var y = Math.floor(i / width);
             
             var object = SpawnObjectTile(objects[i].id, x, y, 0);
-            if(objects[i].id == Data.ObjectsKind.Player || objects[i].id == Data.ObjectsKind.PlayerReceiver)
-                players.push(cast(object, Player));
+            if(object is SignalObject)
+                signals.push(cast(object, SignalObject));
         }
 
         var floors = levelData.floor.decode(Data.floor.all);
@@ -79,7 +81,7 @@ class Grid
 
     public function SortByDirection(dirX:Int, dirY:Int)
     {
-        var list = players.copy();
+        var list = signals.filter(a -> a is Player || a is PlayerReceiver);
             
         if(dirX == -1)
             list.sort((a, b) -> a.x - b.x);
@@ -307,7 +309,7 @@ class Grid
         for(goal in goals)
         {
             var object = GetObject(goal.x, goal.y, goal.z);
-            if(object == null || !(object is Player))
+            if(object == null || !(object is Player || object is PlayerReceiver))
             {
                 won = false;
                 break;

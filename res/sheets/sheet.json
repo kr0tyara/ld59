@@ -2,7 +2,7 @@
 
 {
 	"filename": "Guy0000",
-	"frame": {"x":321,"y":0,"w":105,"h":192},
+	"frame": {"x":107,"y":344,"w":105,"h":192},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":105,"h":192},
@@ -10,7 +10,7 @@
 }
 ,{
 	"filename": "Guy0001",
-	"frame": {"x":0,"y":194,"w":105,"h":192},
+	"frame": {"x":146,"y":0,"w":105,"h":192},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":105,"h":192},
@@ -18,7 +18,7 @@
 }
 ,{
 	"filename": "Guy0002",
-	"frame": {"x":107,"y":194,"w":105,"h":192},
+	"frame": {"x":107,"y":538,"w":105,"h":192},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":105,"h":192},
@@ -26,7 +26,7 @@
 }
 ,{
 	"filename": "GuyCopy0000",
-	"frame": {"x":0,"y":0,"w":105,"h":192},
+	"frame": {"x":107,"y":732,"w":105,"h":192},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":105,"h":192},
@@ -34,22 +34,6 @@
 }
 ,{
 	"filename": "GuyCopy0001",
-	"frame": {"x":107,"y":0,"w":105,"h":192},
-	"rotated": false,
-	"trimmed": false,
-	"spriteSourceSize": {"x":0,"y":0,"w":105,"h":192},
-	"sourceSize": {"w":105,"h":192}
-}
-,{
-	"filename": "GuyCopy0002",
-	"frame": {"x":214,"y":0,"w":105,"h":192},
-	"rotated": false,
-	"trimmed": false,
-	"spriteSourceSize": {"x":0,"y":0,"w":105,"h":192},
-	"sourceSize": {"w":105,"h":192}
-}
-,{
-	"filename": "GuySender0000",
 	"frame": {"x":214,"y":194,"w":105,"h":192},
 	"rotated": false,
 	"trimmed": false,
@@ -57,8 +41,24 @@
 	"sourceSize": {"w":105,"h":192}
 }
 ,{
+	"filename": "GuyCopy0002",
+	"frame": {"x":253,"y":0,"w":105,"h":192},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":105,"h":192},
+	"sourceSize": {"w":105,"h":192}
+}
+,{
+	"filename": "GuySender0000",
+	"frame": {"x":0,"y":344,"w":105,"h":192},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":105,"h":192},
+	"sourceSize": {"w":105,"h":192}
+}
+,{
 	"filename": "GuySender0001",
-	"frame": {"x":321,"y":194,"w":105,"h":192},
+	"frame": {"x":0,"y":538,"w":105,"h":192},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":105,"h":192},
@@ -66,7 +66,7 @@
 }
 ,{
 	"filename": "GuySender0002",
-	"frame": {"x":0,"y":388,"w":105,"h":192},
+	"frame": {"x":0,"y":732,"w":105,"h":192},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":105,"h":192},
@@ -74,15 +74,23 @@
 }
 ,{
 	"filename": "Transmitter0000",
-	"frame": {"x":107,"y":388,"w":109,"h":147},
+	"frame": {"x":0,"y":0,"w":144,"h":170},
 	"rotated": false,
 	"trimmed": false,
-	"spriteSourceSize": {"x":0,"y":0,"w":109,"h":147},
-	"sourceSize": {"w":109,"h":147}
+	"spriteSourceSize": {"x":0,"y":0,"w":144,"h":170},
+	"sourceSize": {"w":144,"h":170}
+}
+,{
+	"filename": "Transmitter0001",
+	"frame": {"x":0,"y":172,"w":144,"h":170},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":144,"h":170},
+	"sourceSize": {"w":144,"h":170}
 }
 ,{
 	"filename": "Wall0000",
-	"frame": {"x":218,"y":388,"w":105,"h":99},
+	"frame": {"x":214,"y":388,"w":105,"h":99},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":105,"h":99},
@@ -90,7 +98,7 @@
 }
 ,{
 	"filename": "Wall0001",
-	"frame": {"x":325,"y":388,"w":105,"h":99},
+	"frame": {"x":214,"y":489,"w":105,"h":99},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":105,"h":99},
@@ -98,7 +106,7 @@
 }
 ,{
 	"filename": "Wall0002",
-	"frame": {"x":218,"y":489,"w":105,"h":99},
+	"frame": {"x":214,"y":590,"w":105,"h":99},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":105,"h":99},

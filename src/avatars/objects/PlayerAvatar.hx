@@ -1,5 +1,6 @@
 package avatars.objects;
 
+import entities.objects.SignalObject;
 import h2d.Graphics;
 import entities.objects.Player;
 import h2d.Anim;
@@ -9,11 +10,11 @@ class PlayerAvatar extends ObjectAvatar
 {
     private var anim:Anim;
     private var aura:Graphics;
-    private var player:Player;
+    private var signal:SignalObject;
     
     public function new(prototype:ObjectEntity)
     {
-        player = cast(prototype, Player);
+        signal = cast(prototype, SignalObject);
         super(prototype);
     }
 
@@ -24,12 +25,10 @@ class PlayerAvatar extends ObjectAvatar
         aura = new Graphics();
         aura.lineStyle(5, 0x3366FF, 1);
         aura.beginFill(0x3366FF, 0.15);
-        aura.drawRect(-player.radius * LevelAvatar.PixelsPerTile, -player.radius * LevelAvatar.PixelsPerTile, (player.radius * 2 + 1) * LevelAvatar.PixelsPerTile, (player.radius * 2 + 1) * LevelAvatar.PixelsPerTile);
+        aura.drawRect(-signal.radius * LevelAvatar.PixelsPerTile, -signal.radius * LevelAvatar.PixelsPerTile, (signal.radius * 2 + 1) * LevelAvatar.PixelsPerTile, (signal.radius * 2 + 1) * LevelAvatar.PixelsPerTile);
         aura.endFill();
         spriteContainer.addChild(aura);
-        aura.visible = player.sendsSignal;
-
-        var sheet = (player.controllable ? Main.sheet.Guy : Main.sheet.GuyCopy);
+        aura.visible = signal.sendsSignal;
 
         anim = new Anim();
         anim.currentFrame = 0;
@@ -43,6 +42,6 @@ class PlayerAvatar extends ObjectAvatar
 
     public override function Update()
     {
-        anim.play((player.sendsSignal ? Main.sheet.GuySender : player.controllable ? Main.sheet.Guy : Main.sheet.GuyCopy).frames);
+        anim.play((signal.sendsSignal ? Main.sheet.GuySender : signal.hasSignal ? Main.sheet.Guy : Main.sheet.GuyCopy).frames);
     }
 }

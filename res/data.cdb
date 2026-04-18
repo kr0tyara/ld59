@@ -49,7 +49,7 @@
 					"className": "",
 					"tileProps": [],
 					"layers": [],
-					"floor": "AQEBAQAAAAABAQEBAAAAAAEBAQEAAQEBAAAAAQEBAQEAAAEBAQECAQAAAQEBAQEBAAABAQEBAgEAAAEBAQEBAQ==",
+					"floor": "AQEBAQAAAAABAQEBAAAAAAEBAQEAAQEBAAAAAQEBAgEAAAEBAQEBAQAAAQEBAQIBAAABAQEBAQEAAAEBAQEBAQ==",
 					"objects": "AAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAA==",
 					"props": {
 						"tileSize": 100,
@@ -71,6 +71,87 @@
 				},
 				{
 					"id": "level01",
+					"width": 8,
+					"height": 5,
+					"className": "",
+					"tileProps": [],
+					"layers": [],
+					"floor": "AQEBAQEBAQABAQECAQEBAQABAQEBAgEBAAAAAQEBAQEAAAAAAAEBAA==",
+					"objects": "AAAAAAAAAAAAAQAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+					"props": {
+						"tileSize": 100,
+						"layers": [
+							{
+								"l": "floor",
+								"p": {
+									"alpha": 1
+								}
+							},
+							{
+								"l": "objects",
+								"p": {
+									"alpha": 1
+								}
+							}
+						]
+					}
+				},
+				{
+					"id": "level02",
+					"width": 5,
+					"height": 6,
+					"className": "",
+					"tileProps": [],
+					"layers": [],
+					"floor": "AAACAAAAAQEBAQIBAQEBAAEBAQEAAQEBAQAAAgAA",
+					"objects": "AAAAAAAAAAAAAgAAAQAAAAAAAAAAAAAAAgAAAAAA",
+					"props": {
+						"tileSize": 100,
+						"layers": [
+							{
+								"l": "floor",
+								"p": {
+									"alpha": 1
+								}
+							},
+							{
+								"l": "objects",
+								"p": {
+									"alpha": 1
+								}
+							}
+						]
+					}
+				},
+				{
+					"id": "level03",
+					"width": 6,
+					"height": 7,
+					"className": "",
+					"tileProps": [],
+					"layers": [],
+					"floor": "AQEBAAAAAQIBAAEBAQEAAAEBAQEAAQEBAQEAAQEBAAAAAQIBAAAAAQEB",
+					"objects": "AAAAAAAAAAAAAAAAAAAAAAEAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"props": {
+						"tileSize": 100,
+						"layers": [
+							{
+								"l": "floor",
+								"p": {
+									"alpha": 1
+								}
+							},
+							{
+								"l": "objects",
+								"p": {
+									"alpha": 1
+								}
+							}
+						]
+					}
+				},
+				{
+					"id": "level04",
 					"width": 9,
 					"height": 7,
 					"tileProps": [],
@@ -92,19 +173,19 @@
 							}
 						]
 					},
-					"floor": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQIBAQEAAQIBAQEBAQEAAQEB",
-					"objects": "AAAAAAAAAAAAAAEAAAAAAAIAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"floor": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAEBAQIBAQEAAQECAQEBAQEAAQEB",
+					"objects": "AAAAAAAAAAAAAAEAAAAAAAIAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
 					"className": ""
 				},
 				{
-					"id": "level02",
-					"width": 8,
+					"id": "level05",
+					"width": 7,
 					"height": 6,
 					"className": "",
 					"tileProps": [],
 					"layers": [],
-					"floor": "AAACAAAAAAAAAQEBAQEBAQIBAQEBAQEBAAEBAQEBAQEAAQEBAQEBAQAAAgAAAAAA",
-					"objects": "AAAAAAAAAAAAAAAAAAACAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAA",
+					"floor": "AAEBAQABAgEBAQEBAQABAQEBAQEAAQEBAQEBAAEBAgEBAQAAAQEBAQEC",
+					"objects": "AAAAAAACAAAAAAAAAAAAAAMAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAgAA",
 					"props": {
 						"tileSize": 100,
 						"layers": [
@@ -124,34 +205,7 @@
 					}
 				},
 				{
-					"id": "level03",
-					"width": 7,
-					"height": 7,
-					"className": "",
-					"tileProps": [],
-					"layers": [],
-					"floor": "AAEBAQAAAAABAgEAAQEAAQEAAAEBAAEBAAEBAQABAQABAQEAAAAAAQIBAAAAAAEBAQ==",
-					"objects": "AAAAAAAAAAAAAAAAAAAAAAAAAAEAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-					"props": {
-						"tileSize": 100,
-						"layers": [
-							{
-								"l": "floor",
-								"p": {
-									"alpha": 1
-								}
-							},
-							{
-								"l": "objects",
-								"p": {
-									"alpha": 1
-								}
-							}
-						]
-					}
-				},
-				{
-					"id": "level04",
+					"id": "level06",
 					"width": 6,
 					"height": 7,
 					"className": "",
@@ -178,14 +232,14 @@
 					}
 				},
 				{
-					"id": "level05",
+					"id": "level07",
 					"width": 8,
 					"height": 8,
 					"className": "",
 					"tileProps": [],
 					"layers": [],
-					"floor": "AQEBAQEBAQIBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ==",
-					"objects": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+					"floor": "AQEBAQAAAAABAQIBAAAAAAEBAQEAAQIBAAAAAAABAQEAAQEBAAEBAQABAQEAAAAAAAEBAQABAQEAAQEBAQAAAA==",
+					"objects": "AAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAQAAAAAAAAAAAAAABQAAAAAAAAAAAA==",
 					"props": {
 						"tileSize": 100,
 						"layers": [

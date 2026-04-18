@@ -3,19 +3,18 @@ package entities.objects;
 import avatars.objects.PlayerAvatar;
 
 @:build(macros.HistoryMaker.load())
-class Player extends ObjectEntity
+class Player extends SignalObject
 {
-    public var sendsSignal:Bool;
-    public var radius:Int = 2;
-
-    @:history
-    public var controllable:Bool;
-
     public function new(kind = Data.ObjectsKind.Player)
     {
         super(kind);
+
         avatarClass = PlayerAvatar;
         sendsSignal = true;
-        controllable = true;
+        hasSignal = true;
+    }
+
+    public override function OnTick()
+    {
     }
 }

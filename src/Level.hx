@@ -98,7 +98,7 @@ class Level extends h2d.Object
             var madeAnything = false;
 
             var sortedPlayers = grid.SortByDirection(dirX, dirY);
-            var controllable = sortedPlayers.filter(a -> a.controllable);
+            var controllable = sortedPlayers.filter(a -> a.hasSignal);
 
             for(player in controllable)
             {
