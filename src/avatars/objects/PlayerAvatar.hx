@@ -39,8 +39,6 @@ class PlayerAvatar extends SignalAvatar
             tm.animateTo(spriteContainer, {scaleX: 1, scaleY: 1}, .5, Quad.easeOut),
         ]);
         idleTween.repeat().start();
-    
-        Update();
     }
     
     public override function SetPosition(x:Int, y:Int, z:Int)

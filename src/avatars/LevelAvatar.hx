@@ -1,5 +1,7 @@
 package avatars;
 
+import h2d.filter.Shader;
+import h2d.filter.Mask;
 import h2d.CdbLevel;
 import entities.BaseEntity;
 import entities.objects.*;
@@ -18,6 +20,7 @@ class LevelAvatar extends Object
     
     private var objectsContainer:Object;
     private var floorContainer:Object;
+    private var altFloorContainer:Object;
     
     public var auraContainer:Aura;
 
@@ -36,8 +39,15 @@ class LevelAvatar extends Object
         floorContainer = new Object();
         addChild(floorContainer);
 
+        altFloorContainer = new Object();
+        
         auraContainer = new Aura();
+        
+        addChild(auraContainer.unshaded);
+        addChild(altFloorContainer);
         addChild(auraContainer);
+
+        altFloorContainer.filter = new Mask(auraContainer.unshaded);
 
         objectsContainer = new Object();
         addChild(objectsContainer);
@@ -52,6 +62,8 @@ class LevelAvatar extends Object
     {
         for(avatar in avatars)
             avatar.Initialize();
+
+        auraContainer.Initialize();
     }
 
     public function OnResize()
@@ -74,7 +86,7 @@ class LevelAvatar extends Object
     public function AddAvatar(avatarClass:Class<BaseAvatar>, entity:BaseEntity)
     {
         var avatar = Type.createInstance(avatarClass, [entity]);
-        
+
         if(avatar != null)
         {
             avatars.push(avatar);
@@ -83,6 +95,13 @@ class LevelAvatar extends Object
                 objectsContainer.addChild(avatar);
             else if(entity is FloorEntity)
                 floorContainer.addChild(avatar);
+
+            if(avatar is BasicAvatar)
+            {
+                var aa = Type.createInstance(avatarClass, [entity, true]);
+                altFloorContainer.addChild(aa);
+                avatars.push(aa);
+            }
         }
 
         return avatar;

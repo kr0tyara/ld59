@@ -13,11 +13,16 @@ import entities.floors.Hole;
 class BasicAvatar extends FloorAvatar
 {
     public var gfx:GraphicsExtender;
-    public var myc:Anim;
-    public var grass:Anim;
+    public var decoration:Anim;
 
     public var isMyc:Bool;
     private var mycTween:Tween;
+
+    public function new(prototype:FloorEntity, isMyc:Bool = false)
+    {
+        super(prototype);
+        this.isMyc = isMyc;
+    }
 
     public override function SpawnSprite()
     {
@@ -26,32 +31,21 @@ class BasicAvatar extends FloorAvatar
 
         if(Utils.Random(0, 20) >= 14)
         {
-            grass = new Anim([Utils.RandomArray(Main.sheet.GraBig.frames)], spriteContainer);
-            grass.scale(.75);
+            decoration = new Anim([Utils.RandomArray((isMyc ? Main.sheet.MycBig.frames : Main.sheet.GraBig.frames))], spriteContainer);
+            decoration.scale(.75);
 
-            myc = new Anim([Utils.RandomArray(Main.sheet.MycBig.frames)], spriteContainer);
-            myc.scale(.75);
-            
-            myc.x = LevelAvatar.PixelsPerTile / 2;
-            myc.y = LevelAvatar.PixelsPerTile / 2;
-            grass.x = LevelAvatar.PixelsPerTile / 2;
-            grass.y = LevelAvatar.PixelsPerTile / 2;
+            decoration.x = LevelAvatar.PixelsPerTile / 2;
+            decoration.y = LevelAvatar.PixelsPerTile / 2;
 
             if(Utils.Random(0, 10) >= 7)
-            {
-                myc.scaleX = -myc.scaleX;
-                grass.scaleX = -grass.scaleX;
-            }
-
-            myc.visible = false;
-            grass.visible = false;
+                decoration.scaleX = -decoration.scaleX;
         }
     }
 
     public function GetColors()
     {
         var colors = [0x81CC36, 0x74AD00];
-        if(floor.isMyc)
+        if(isMyc)
             colors = [0xC5ACBD, 0xB699AD];
 
         return colors;
@@ -80,6 +74,7 @@ class BasicAvatar extends FloorAvatar
         gfx.endFill();
     }
 
+    /*
     public override function Update()
     {
         var wasMyc = isMyc;
@@ -124,4 +119,5 @@ class BasicAvatar extends FloorAvatar
         ]);
         mycTween.start();
     }
+    */
 }

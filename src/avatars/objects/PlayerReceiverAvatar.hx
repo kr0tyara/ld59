@@ -40,16 +40,14 @@ class PlayerReceiverAvatar extends ObjectAvatar
             tm.animateTo(spriteContainer, {scaleX: 1, scaleY: 1}, 1, Quad.easeOut),
         ]);
         idleTween.repeat().start();
-
-        Update();
     }
 
-    public override function Update()
+    public override function Update(initial:Bool)
     {
         var oldFrame = anim.currentFrame;
         anim.currentFrame = signal.hasSignal ? 1 : 0;
 
-        if(anim.currentFrame != oldFrame)
+        if(!initial && anim.currentFrame != oldFrame)
         {
             if(bounceTween != null && !bounceTween.isComplete)
             {

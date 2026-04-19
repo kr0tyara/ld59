@@ -21,7 +21,5 @@ class BlockAvatar extends ObjectAvatar
         anim.speed = 4;
         anim.x = -2;
         spriteContainer.addChild(anim);
-    
-        Update();
     }
 }

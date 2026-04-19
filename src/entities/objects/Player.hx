@@ -14,7 +14,7 @@ class Player extends SignalObject
         hasSignal = true;
     }
 
-    public override function OnTick()
+    public override function OnTick(initial:Bool)
     {
     }
 }

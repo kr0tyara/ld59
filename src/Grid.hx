@@ -46,7 +46,7 @@ class Grid
         DecodeLevel();
 
         Game.history.Initialize(this);
-        OnMovementEnd(true);
+        OnMovementEnd(true, true);
     }
     
     private function DecodeLevel()
@@ -266,10 +266,10 @@ class Grid
         return true;
     }
 
-    public function OnMovementEnd(makeState:Bool)
+    public function OnMovementEnd(makeState:Bool, initial:Bool)
     {
         for(entity in allEntities)
-            entity.OnTick();
+            entity.OnTick(initial);
         
         if(makeState)
             Game.history.MakeState();

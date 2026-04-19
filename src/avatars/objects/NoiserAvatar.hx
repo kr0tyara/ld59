@@ -26,13 +26,11 @@ class NoiserAvatar extends SignalAvatar
         spriteContainer.addChild(anim);
 
         anim.adjustColor({hue: .5});
-    
-        Update();
     }
 
-    public override function Update()
+    public override function Update(initial:Bool)
     {
-        super.Update();
+        super.Update(initial);
         anim.play([Main.sheet.Transmitter.frames[signal.hasSignal ? 1 : 0]]);
     }
 }

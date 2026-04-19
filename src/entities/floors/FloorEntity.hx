@@ -46,7 +46,7 @@ class FloorEntity extends BaseEntity
     {
         steppedOff = by;
     }
-    public override function OnTick()
+    public override function OnTick(initial:Bool)
     {
         if(steppedOn != null)
         {
@@ -85,7 +85,7 @@ class FloorEntity extends BaseEntity
         if(isMyc != wasMyc)
         {
             dirty = true;
-            UpdateAvatar();
+            UpdateAvatar(initial);
         }
     }
 }

@@ -1,4 +1,6 @@
 package avatars.objects;
+import h2d.Object;
+import slide.Tween;
 import h2d.Bitmap;
 import h2d.Tile;
 import h2d.Interactive;
@@ -9,7 +11,13 @@ import entities.objects.Noiser;
 class SignalAvatar extends ObjectAvatar
 {
     private var aura:Bitmap;
+    private var aura2:Bitmap;
+
     private var signal:SignalObject;
+    private var hasSignal:Bool;
+
+    private var tween:Tween;
+    private var tween2:Tween;
 
     public function new(prototype:ObjectEntity)
     {
@@ -21,8 +29,13 @@ class SignalAvatar extends ObjectAvatar
     {
         super.SpawnSprite();
 
-        aura = new Bitmap(Tile.fromColor(signal is Noiser ? 0x000000 : 0xFFFFFF, (signal.radius * 2 + 1) * LevelAvatar.PixelsPerTile, (signal.radius * 2 + 1) * LevelAvatar.PixelsPerTile));
-        Level.avatar.auraContainer.addChild(aura);
+        var tile = Tile.fromColor(signal is Noiser ? 0x000000 : 0xFFFFFF, (signal.radius * 2 + 1) * LevelAvatar.PixelsPerTile, (signal.radius * 2 + 1) * LevelAvatar.PixelsPerTile);
+
+        aura = new Bitmap(tile);
+        aura2 = new Bitmap(tile);
+
+        Level.avatar.auraContainer.Add(aura, signal is Noiser);
+        Level.avatar.auraContainer.Add(aura2, signal is Noiser, false);
     }
 
     public override function OnDestroy()
@@ -35,14 +48,80 @@ class SignalAvatar extends ObjectAvatar
     {
         super.update(dt);
 
-        aura.x = x - signal.radius * LevelAvatar.PixelsPerTile;
-        aura.y = y - signal.radius * LevelAvatar.PixelsPerTile;
+        aura.x = x - signal.radius * LevelAvatar.PixelsPerTile * aura.scaleX;
+        aura.y = y - signal.radius * LevelAvatar.PixelsPerTile * aura.scaleY;
+
+        aura2.x = x - signal.radius * LevelAvatar.PixelsPerTile * aura2.scaleX;
+        aura2.y = y - signal.radius * LevelAvatar.PixelsPerTile * aura2.scaleY;
     }
 
-    public override function Update()
+    public override function Update(initial:Bool)
     {
-        super.Update();
+        super.Update(initial);
 
-        aura.visible = signal.hasSignal;
+        var had = hasSignal;
+        hasSignal = signal.hasSignal;
+
+        if(initial)
+        {
+            aura.visible = hasSignal;
+            aura2.visible = hasSignal;
+        }
+        else if(hasSignal != had)
+        {
+            if(tween != null && !tween.isComplete)
+            {
+                tween.reset();
+                tween.stop();
+            }
+            if(tween2 != null && !tween2.isComplete)
+            {
+                tween2.reset();
+                tween2.stop();
+            }
+
+            if(hasSignal)
+            {
+                tween = AuraShow(aura);
+                tween2 = AuraShow(aura2);
+            }
+            else
+            {
+                tween = AuraHide(aura);
+                tween2 = AuraHide(aura2);
+            }
+        }
+    }
+
+    private function AuraShow(aura:Object)
+    {
+        aura.visible = true;
+        aura.scaleX = 0;
+        aura.scaleY = 0;
+
+        var tm = Main.inst.tweenManager;
+        var tween = tm.sequence([
+            tm.animateTo(aura, {scaleX: 1, scaleY: 1}, .2),
+        ]);
+
+        tween.start();
+
+        return tween;
+    }
+
+    private function AuraHide(aura:Object)
+    {
+        aura.scaleX = 1;
+        aura.scaleY = 1;
+
+        var tm = Main.inst.tweenManager;
+
+        var tween = tm.sequence([
+            tm.animateTo(aura, {scaleX: 0, scaleY: 0}, .2),
+        ]).onComplete(() -> {aura.visible = false;});
+
+        tween.start();
+
+        return tween;
     }
 }

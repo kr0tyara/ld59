@@ -27,6 +27,6 @@ class Fragile extends FloorEntity
     {
         dirty = true;
         alive = false;
-        UpdateAvatar();
+        UpdateAvatar(false);
     }
 }

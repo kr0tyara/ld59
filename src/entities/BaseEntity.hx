@@ -51,7 +51,7 @@ class BaseEntity
             avatar.OnDestroy();
     }
 
-    public function OnTick()
+    public function OnTick(initial:Bool)
     {
         
     }
@@ -85,21 +85,21 @@ class BaseEntity
         }
 
         if(changes.length > 0)
-            OnNewState(changes);
+            OnNewState(changes, false);
     }
 
-    public function OnNewState(changes:Array<String>)
+    public function OnNewState(changes:Array<String>, initial:Bool)
     {
         if(avatar != null)
         {
             avatar.SetPosition(x, y, z);
-            UpdateAvatar();
+            UpdateAvatar(initial);
         }
     }
 
-    private function UpdateAvatar()
+    private function UpdateAvatar(initial:Bool)
     {
         if(avatar != null)
-            avatar.Update();
+            avatar.Update(initial);
     }
 }

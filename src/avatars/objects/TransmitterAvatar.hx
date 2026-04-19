@@ -38,18 +38,16 @@ class TransmitterAvatar extends SignalAvatar
             tm.animateTo(spriteContainer, {scaleX: 1, scaleY: 1}, 1, Quad.easeOut),
         ]);
         idleTween.repeat().start();
-    
-        Update();
     }
 
-    public override function Update()
+    public override function Update(initial:Bool)
     {
-        super.Update();
+        super.Update(initial);
 
         var oldFrame = anim.currentFrame;
         anim.currentFrame = signal.hasSignal ? 0 : 1;
 
-        if(anim.currentFrame != oldFrame)
+        if(!initial && anim.currentFrame != oldFrame)
         {
             if(bounceTween != null && !bounceTween.isComplete)
             {

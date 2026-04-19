@@ -30,14 +30,14 @@ class BaseAvatar extends Object
     public function Initialize()
     {
         SpawnSprite();
-        Update();
+        Update(true);
     }
 
     public function SpawnSprite()
     {
     }
     
-    public function Update()
+    public function Update(initial:Bool)
     {
     }
 

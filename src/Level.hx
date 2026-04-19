@@ -110,7 +110,7 @@ class Level extends h2d.Object
             }
 
             if(madeAnything)
-                grid.OnMovementEnd(true);
+                grid.OnMovementEnd(true, false);
         }
     }
 

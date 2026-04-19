@@ -14,7 +14,7 @@ class FragileAvatar extends FloorAvatar
         spriteContainer.addChild(bitmap);
     }
 
-    public override function Update()
+    public override function Update(initial:Bool)
     {
         spriteContainer.visible = cast(floor, Fragile).alive;
     }
