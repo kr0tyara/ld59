@@ -98,7 +98,7 @@ class LevelAvatar extends Object
 
             if(avatar is BasicAvatar)
             {
-                var aa = Type.createInstance(avatarClass, [entity, true]);
+                var aa = Type.createInstance(avatarClass, [entity, true, cast(avatar, BasicAvatar).addDecoration]);
                 altFloorContainer.addChild(aa);
                 avatars.push(aa);
             }

@@ -16,12 +16,18 @@ class BasicAvatar extends FloorAvatar
     public var decoration:Anim;
 
     public var isMyc:Bool;
+    public var addDecoration:Bool;
     private var mycTween:Tween;
 
-    public function new(prototype:FloorEntity, isMyc:Bool = false)
+    public function new(prototype:FloorEntity, isMyc:Bool = false, addDecoration:Bool = false)
     {
         super(prototype);
         this.isMyc = isMyc;
+
+        if(isMyc)
+            this.addDecoration = addDecoration;
+        else
+            this.addDecoration = Utils.Random(0, 20) >= 14;
     }
 
     public override function SpawnSprite()
@@ -29,7 +35,7 @@ class BasicAvatar extends FloorAvatar
         gfx = new GraphicsExtender(spriteContainer);
         Redraw();
 
-        if(Utils.Random(0, 20) >= 14)
+        if(addDecoration)
         {
             decoration = new Anim([Utils.RandomArray((isMyc ? Main.sheet.MycBig.frames : Main.sheet.GraBig.frames))], spriteContainer);
             decoration.scale(.75);
