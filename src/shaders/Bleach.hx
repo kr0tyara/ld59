@@ -6,6 +6,7 @@ class Bleach extends h3d.shader.ScreenShader
     static var SRC = {
         @param var texture:Sampler2D;
         @param var targetColor:Vec4;
+        @param var replacementColor:Vec4 = vec4(0, 0, 0, 0);
 
         function fragment()
         {
@@ -14,7 +15,7 @@ class Bleach extends h3d.shader.ScreenShader
 
             var diff = distance(color.rgb, targetColor.rgb);
             if(diff < 0.01)
-                color = vec4(0, 0, 0, 0);
+                color = replacementColor;
 
             pixelColor = color;
         }

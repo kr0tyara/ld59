@@ -13,7 +13,7 @@ class Noiser extends SignalObject
         hasSignal = true;
     }
     
-    public override function OnTick(initial:Bool)
+    public override function CheckSignal(initial:Bool)
     {
     }
 }

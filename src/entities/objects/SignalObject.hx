@@ -15,7 +15,7 @@ class SignalObject extends ObjectEntity
         hasSignal = false;
     }
 
-    public override function OnTick(initial:Bool)
+    public function CheckSignal(initial:Bool)
     {
         var hadSignal = hasSignal;
 
@@ -45,6 +45,11 @@ class SignalObject extends ObjectEntity
             dirty = true;
             UpdateAvatar(initial);
         }
+    }
+
+    public override function OnTick(initial:Bool)
+    {
+        CheckSignal(initial);
 
         // lmao
         if(sendsSignal)
@@ -52,7 +57,7 @@ class SignalObject extends ObjectEntity
             for(signal in Level.grid.signals)
             {
                 if(signal != this)
-                    signal.OnTick(initial);
+                    signal.CheckSignal(initial);
             }
         }
     }

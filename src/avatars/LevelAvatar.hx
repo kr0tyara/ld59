@@ -47,7 +47,7 @@ class LevelAvatar extends Object
         addChild(altFloorContainer);
         addChild(auraContainer);
 
-        altFloorContainer.filter = new Mask(auraContainer.unshaded);
+        altFloorContainer.filter = new shaders.EvilMask(auraContainer.unshaded);
 
         objectsContainer = new Object();
         addChild(objectsContainer);

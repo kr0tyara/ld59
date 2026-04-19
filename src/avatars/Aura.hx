@@ -26,7 +26,7 @@ class Aura extends Object
 
         shaded.filter = new h2d.filter.Group([
             shA,
-            new Outline(4, 0x7033FF),
+            new Outline(3, 0x7033FF),
             shB
         ]);
     }

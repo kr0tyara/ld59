@@ -211,6 +211,33 @@
 					}
 				},
 				{
+					"id": "level09",
+					"width": 7,
+					"height": 6,
+					"className": "",
+					"tileProps": [],
+					"layers": [],
+					"floor": "AAEBAQEBAAEBAQEBAgEBAgEBAQEBAAABAQEBAQAAAQIBAAAAAAEBAQAA",
+					"objects": "AAAAAAAAAAAAAAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAA",
+					"props": {
+						"tileSize": 100,
+						"layers": [
+							{
+								"l": "floor",
+								"p": {
+									"alpha": 1
+								}
+							},
+							{
+								"l": "objects",
+								"p": {
+									"alpha": 1
+								}
+							}
+						]
+					}
+				},
+				{
 					"id": "level06",
 					"width": 7,
 					"height": 6,
@@ -292,14 +319,14 @@
 					}
 				},
 				{
-					"id": "level09",
-					"width": 7,
+					"id": "level10",
+					"width": 6,
 					"height": 6,
 					"className": "",
 					"tileProps": [],
 					"layers": [],
-					"floor": "AAEBAQEBAAEBAQEBAgEBAgEBAQEBAAABAQEBAQAAAQIBAAAAAAEBAQAA",
-					"objects": "AAAAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAA",
+					"floor": "AAEAAQECAAEAAQEBAQEAAQEBAAAAAQAAAAEBAQACAAIAAQEB",
+					"objects": "AAEAAAIAAAAABQAAAAAAAAACAAAAAgAAAAAAAAAAAAAAAAAA",
 					"props": {
 						"tileSize": 100,
 						"layers": [
@@ -319,14 +346,14 @@
 					}
 				},
 				{
-					"id": "level10",
+					"id": "level11",
 					"width": 6,
-					"height": 6,
+					"height": 9,
 					"className": "",
 					"tileProps": [],
 					"layers": [],
-					"floor": "AAEAAQECAAEAAQEBAQEAAQEBAAAAAQAAAAEBAQACAAIAAQEB",
-					"objects": "AAEAAAIAAAAABQAAAAAAAAACAAAAAgAAAAAAAAAAAAAAAAAA",
+					"floor": "AgAAAAAAAQABAQEAAQABAQEAAQEAAQEBAQEAAQIBAQEBAAAAAQEBAQEBAQEAAAEBAAAAAAEB",
+					"objects": "AAAAAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAAAAIAAQAAAAAAAAAAAAAAAAAAAAYAAAAAAAAA",
 					"props": {
 						"tileSize": 100,
 						"layers": [
