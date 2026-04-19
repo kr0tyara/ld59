@@ -2,27 +2,59 @@
 
 {
 	"filename": "ChBig0000",
-	"frame": {"x":150,"y":0,"w":141,"h":171},
+	"frame": {"x":0,"y":0,"w":160,"h":182},
 	"rotated": false,
 	"trimmed": false,
-	"spriteSourceSize": {"x":0,"y":0,"w":141,"h":171},
-	"sourceSize": {"w":141,"h":171}
+	"spriteSourceSize": {"x":0,"y":0,"w":160,"h":182},
+	"sourceSize": {"w":160,"h":182}
 }
 ,{
 	"filename": "ChBig0001",
-	"frame": {"x":293,"y":0,"w":141,"h":171},
+	"frame": {"x":0,"y":184,"w":160,"h":182},
 	"rotated": false,
 	"trimmed": false,
-	"spriteSourceSize": {"x":0,"y":0,"w":141,"h":171},
-	"sourceSize": {"w":141,"h":171}
+	"spriteSourceSize": {"x":0,"y":0,"w":160,"h":182},
+	"sourceSize": {"w":160,"h":182}
 }
 ,{
 	"filename": "McBig0000",
-	"frame": {"x":0,"y":0,"w":148,"h":181},
+	"frame": {"x":162,"y":0,"w":148,"h":181},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":148,"h":181},
 	"sourceSize": {"w":148,"h":181}
+}
+,{
+	"filename": "MycBig0000",
+	"frame": {"x":0,"y":368,"w":134,"h":128},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":134,"h":128},
+	"sourceSize": {"w":134,"h":128}
+}
+,{
+	"filename": "MycBig0001",
+	"frame": {"x":136,"y":368,"w":134,"h":128},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":134,"h":128},
+	"sourceSize": {"w":134,"h":128}
+}
+,{
+	"filename": "MycBig0002",
+	"frame": {"x":162,"y":183,"w":134,"h":128},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":134,"h":128},
+	"sourceSize": {"w":134,"h":128}
+}
+,{
+	"filename": "MycBig0003",
+	"frame": {"x":272,"y":313,"w":134,"h":128},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":134,"h":128},
+	"sourceSize": {"w":134,"h":128}
 }],
 "meta": {
 	"app": "Adobe Animate",

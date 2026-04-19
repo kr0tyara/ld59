@@ -40,7 +40,10 @@ class BaseEntity
         dirty = true;
         
         if(avatarClass != null && Level.avatar != null)
-            Level.avatar.AddAvatar(avatarClass, this);
+        {
+            var avatar = Level.avatar.AddAvatar(avatarClass, this);
+            avatar.Initialize();
+        }
     }
     public function OnDestroy()
     {

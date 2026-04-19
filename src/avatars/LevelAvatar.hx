@@ -1,5 +1,6 @@
 package avatars;
 
+import h2d.CdbLevel;
 import entities.BaseEntity;
 import entities.objects.*;
 import avatars.objects.*;
@@ -37,9 +38,10 @@ class LevelAvatar extends Object
         addChild(objectsContainer);
 
         for(entity in grid.allEntities)
-        {
             AddAvatar(entity.avatarClass, entity);
-        }
+
+        for(avatar in avatars)
+            avatar.Initialize();
 
         OnResize();
     }
@@ -67,7 +69,6 @@ class LevelAvatar extends Object
         
         if(avatar != null)
         {
-            avatar.Initialize();
             avatars.push(avatar);
 
             if(entity is ObjectEntity)
@@ -75,6 +76,8 @@ class LevelAvatar extends Object
             else if(entity is FloorEntity)
                 floorContainer.addChild(avatar);
         }
+
+        return avatar;
     }
 
     public function RemoveAvatar(avatar:BaseAvatar)

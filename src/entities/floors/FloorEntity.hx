@@ -3,12 +3,16 @@ package entities.floors;
 import avatars.floors.FloorAvatar;
 import entities.objects.ObjectEntity;
 
+@:build(macros.HistoryMaker.load())
 class FloorEntity extends BaseEntity
 {
     public var kind:Data.FloorKind;
     
     private var steppedOn:ObjectEntity;
     private var steppedOff:ObjectEntity;
+
+    @:history
+    public var isMyc:Bool = false;
 
     public function new(kind:Data.FloorKind)
     {
@@ -54,6 +58,34 @@ class FloorEntity extends BaseEntity
         {
             OnStepOff(steppedOff);
             steppedOff = null;
+        }
+
+
+
+        var senders = Level.grid.signals.filter(a -> {
+            if(!a.sendsSignal || !a.hasSignal)
+                return false;
+            
+            var inRadius = Math.abs(x - a.x) <= a.radius && Math.abs(y - a.y) <= a.radius;
+            if(!inRadius)
+                return false;
+
+            return true;
+        });
+
+        var wasMyc = isMyc;
+
+        if(senders.filter(a -> a is entities.objects.Noiser).length > 0)
+            isMyc = false;
+        else if(senders.length > 0)
+            isMyc = true;
+        else
+            isMyc = false;
+
+        if(isMyc != wasMyc)
+        {
+            dirty = true;
+            UpdateAvatar();
         }
     }
 }

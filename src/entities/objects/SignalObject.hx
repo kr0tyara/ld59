@@ -35,8 +35,7 @@ class SignalObject extends ObjectEntity
 
         if(senders.filter(a -> a is Noiser).length > 0)
             hasSignal = false;
-        else
-        if(senders.length > 0)
+        else if(senders.length > 0)
             hasSignal = true;
         else
             hasSignal = false;

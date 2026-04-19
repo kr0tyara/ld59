@@ -346,10 +346,7 @@ class Grid
     public function GetFloor(x:Int, y:Int, z:Int):FloorEntity
     {
         if(x < 0 || x >= width || y < 0 || y >= length || z < 0 || z >= height)
-        {
-            throw Exception;
             return null;
-        }
 
         return floors.filter(a -> a.x == x && a.y == y && a.z == z)[0];
     }

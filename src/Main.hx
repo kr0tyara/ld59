@@ -1,3 +1,4 @@
+import slide.TweenManager;
 import gfx.SpriteSheet;
 import macros.ResTools;
 import h2d.Font;
@@ -12,6 +13,8 @@ class Main extends hxd.App
 {
     public static var inst:Main;
 
+    public var tweenManager:TweenManager;
+    
     private var saveManager:SaveManager;
     private var inputManager:InputManager;
     private var game:Game;
@@ -51,6 +54,7 @@ class Main extends hxd.App
 
         s2d.defaultSmooth = true;
 
+        tweenManager = new TweenManager();
         saveManager = new SaveManager();
         inputManager = new InputManager();
 
@@ -70,6 +74,8 @@ class Main extends hxd.App
     private override function update(dt:Float) 
     {
         super.update(dt);
+
+        tweenManager.update(dt);
 
         inputManager.update(dt);
         game.update(dt);
