@@ -1,36 +1,42 @@
 package avatars.objects;
+import h2d.Bitmap;
+import h2d.Tile;
 import h2d.Interactive;
 import entities.objects.ObjectEntity;
 import entities.objects.SignalObject;
 import entities.objects.Noiser;
-import h2d.Graphics;
-import hxd.Event;
 
 class SignalAvatar extends ObjectAvatar
 {
-    private var interactive:Interactive;
-    private var aura:Graphics;
+    private var aura:Bitmap;
     private var signal:SignalObject;
 
     public function new(prototype:ObjectEntity)
     {
         signal = cast(prototype, SignalObject);
         super(prototype);
-
-        interactive = new Interactive(LevelAvatar.PixelsPerTile, LevelAvatar.PixelsPerTile, this);
-        interactive.onOver = ShowAura;
-        interactive.onOut = HideAura;
     }
 
     public override function SpawnSprite()
     {
         super.SpawnSprite();
 
-        aura = new Graphics();
-        aura.lineStyle(5, signal is Noiser ? 0xFF3333 : 0x7033FF, 1);
-        aura.drawRect(-signal.radius * LevelAvatar.PixelsPerTile, -signal.radius * LevelAvatar.PixelsPerTile, (signal.radius * 2 + 1) * LevelAvatar.PixelsPerTile, (signal.radius * 2 + 1) * LevelAvatar.PixelsPerTile);
-        addChildAt(aura, 0);
-        //aura.visible = false;
+        aura = new Bitmap(Tile.fromColor(signal is Noiser ? 0x000000 : 0xFFFFFF, (signal.radius * 2 + 1) * LevelAvatar.PixelsPerTile, (signal.radius * 2 + 1) * LevelAvatar.PixelsPerTile));
+        Level.avatar.auraContainer.addChild(aura);
+    }
+
+    public override function OnDestroy()
+    {
+        super.OnDestroy();
+        aura.remove();
+    }
+
+    public override function update(dt:Float)
+    {
+        super.update(dt);
+
+        aura.x = x - signal.radius * LevelAvatar.PixelsPerTile;
+        aura.y = y - signal.radius * LevelAvatar.PixelsPerTile;
     }
 
     public override function Update()
@@ -38,15 +44,5 @@ class SignalAvatar extends ObjectAvatar
         super.Update();
 
         aura.visible = signal.hasSignal;
-    }
-
-    private function ShowAura(e:Event)
-    {
-        //aura.visible = true;
-    }
-
-    private function HideAura(e:Event)
-    {
-        //aura.visible = false;
     }
 }

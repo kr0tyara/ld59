@@ -2,7 +2,7 @@
 
 {
 	"filename": "ChBig0000",
-	"frame": {"x":186,"y":0,"w":160,"h":182},
+	"frame": {"x":204,"y":0,"w":160,"h":182},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":160,"h":182},
@@ -18,7 +18,7 @@
 }
 ,{
 	"filename": "GraBig0000",
-	"frame": {"x":348,"y":0,"w":117,"h":125},
+	"frame": {"x":366,"y":0,"w":117,"h":125},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":117,"h":125},
@@ -50,7 +50,7 @@
 }
 ,{
 	"filename": "GraBig0004",
-	"frame": {"x":348,"y":127,"w":117,"h":125},
+	"frame": {"x":366,"y":127,"w":117,"h":125},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":117,"h":125},
@@ -58,7 +58,7 @@
 }
 ,{
 	"filename": "GraBig0005",
-	"frame": {"x":336,"y":254,"w":117,"h":125},
+	"frame": {"x":355,"y":254,"w":117,"h":125},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":117,"h":125},
@@ -90,11 +90,11 @@
 }
 ,{
 	"filename": "McBig0000",
-	"frame": {"x":186,"y":184,"w":148,"h":181},
+	"frame": {"x":204,"y":184,"w":149,"h":165},
 	"rotated": false,
 	"trimmed": false,
-	"spriteSourceSize": {"x":0,"y":0,"w":148,"h":181},
-	"sourceSize": {"w":148,"h":181}
+	"spriteSourceSize": {"x":0,"y":0,"w":149,"h":165},
+	"sourceSize": {"w":149,"h":165}
 }
 ,{
 	"filename": "MycBig0000",
@@ -186,19 +186,19 @@
 }
 ,{
 	"filename": "TowerBig0000",
-	"frame": {"x":0,"y":0,"w":184,"h":194},
+	"frame": {"x":0,"y":0,"w":202,"h":194},
 	"rotated": false,
 	"trimmed": false,
-	"spriteSourceSize": {"x":0,"y":0,"w":184,"h":194},
-	"sourceSize": {"w":184,"h":194}
+	"spriteSourceSize": {"x":0,"y":0,"w":202,"h":194},
+	"sourceSize": {"w":202,"h":194}
 }
 ,{
 	"filename": "TowerBig0001",
-	"frame": {"x":0,"y":196,"w":184,"h":194},
+	"frame": {"x":0,"y":196,"w":202,"h":194},
 	"rotated": false,
 	"trimmed": false,
-	"spriteSourceSize": {"x":0,"y":0,"w":184,"h":194},
-	"sourceSize": {"w":184,"h":194}
+	"spriteSourceSize": {"x":0,"y":0,"w":202,"h":194},
+	"sourceSize": {"w":202,"h":194}
 }],
 "meta": {
 	"app": "Adobe Animate",

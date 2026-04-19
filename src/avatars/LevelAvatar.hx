@@ -18,6 +18,8 @@ class LevelAvatar extends Object
     
     private var objectsContainer:Object;
     private var floorContainer:Object;
+    
+    public var auraContainer:Aura;
 
     private var id:Int;
     private var grid:Grid;
@@ -34,16 +36,22 @@ class LevelAvatar extends Object
         floorContainer = new Object();
         addChild(floorContainer);
 
+        auraContainer = new Aura();
+        addChild(auraContainer);
+
         objectsContainer = new Object();
         addChild(objectsContainer);
 
         for(entity in grid.allEntities)
             AddAvatar(entity.avatarClass, entity);
 
+        OnResize();
+    }
+
+    public function Initialize()
+    {
         for(avatar in avatars)
             avatar.Initialize();
-
-        OnResize();
     }
 
     public function OnResize()
