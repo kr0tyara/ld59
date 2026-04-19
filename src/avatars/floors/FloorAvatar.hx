@@ -11,6 +11,9 @@ class FloorAvatar extends BaseAvatar
     {
         floor = cast(prototype, FloorEntity);
         super(prototype);
+
+        spriteContainer.x = 0;
+        spriteContainer.y = 0;
     }
 
     public override function SpawnSprite()

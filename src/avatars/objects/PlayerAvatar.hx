@@ -1,5 +1,7 @@
 package avatars.objects;
 
+import slide.Tween;
+import slide.easing.*;
 import entities.objects.SignalObject;
 import h2d.Graphics;
 import entities.objects.Player;
@@ -9,6 +11,9 @@ import entities.objects.ObjectEntity;
 class PlayerAvatar extends SignalAvatar
 {
     private var anim:Anim;
+
+    private var idleTween:Tween;
+    private var moveTween:Tween;
     
     public function new(prototype:ObjectEntity)
     {
@@ -24,14 +29,37 @@ class PlayerAvatar extends SignalAvatar
         anim.currentFrame = 0;
         anim.pause = true;
         anim.speed = 4;
-        anim.x = -2 * 1.5;
-        anim.y = -18 * 1.5;
+        anim.x = 2 * 1.5;
+        anim.y = 2 * 1.5;
         spriteContainer.addChild(anim);
+
+        var tm = Main.inst.tweenManager;
+        idleTween = tm.sequence([
+            tm.animateTo(spriteContainer, {scaleX: .98, scaleY: 1.02}, 1, Quad.easeIn),
+            tm.animateTo(spriteContainer, {scaleX: 1, scaleY: 1}, .5, Quad.easeOut),
+        ]);
+        idleTween.repeat().start();
     
         Update();
     }
-
-    public override function Update()
+    
+    public override function SetPosition(x:Int, y:Int, z:Int)
     {
+        super.SetPosition(x, y, z);
+
+        var tm = Main.inst.tweenManager;
+
+        if(moveTween != null && !moveTween.isComplete)
+        {
+            moveTween.reset();
+            moveTween.stop();
+        }
+
+        moveTween = tm.sequence([
+            tm.animateTo(spriteContainer, {scaleX: 1.15, scaleY: .85}, .08, Quad.easeOut),
+            tm.animateTo(spriteContainer, {scaleX: .95, scaleY: 1.05}, .12, Quad.easeIn),
+            tm.animateTo(spriteContainer, {scaleX: 1, scaleY: 1}, .08, Quad.easeIn)
+        ]);
+        moveTween.start();
     }
 }

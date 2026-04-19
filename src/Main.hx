@@ -47,7 +47,12 @@ class Main extends hxd.App
         #end
     
         Data.load(Res.data.entry.getText());
+        
         sheet = new SpriteSheet();
+        for(frame in Main.sheet.MycBig.frames)
+            frame.setCenterRatio(.5, .5);
+        for(frame in Main.sheet.GraBig.frames)
+            frame.setCenterRatio(.5, .5);
 
         font = hxd.Res.fonts.font.toFont();
         font.resizeTo(50);

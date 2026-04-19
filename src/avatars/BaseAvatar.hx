@@ -22,6 +22,9 @@ class BaseAvatar extends Object
 
         spriteContainer = new Object();
         addChild(spriteContainer);
+
+        spriteContainer.x = LevelAvatar.PixelsPerTile / 2;
+        spriteContainer.y = LevelAvatar.PixelsPerTile;
     }
 
     public function Initialize()

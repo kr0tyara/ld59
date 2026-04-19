@@ -11,6 +11,7 @@ class PlayerReceiverAvatar extends ObjectAvatar
     private var anim:Anim;
     private var signal:SignalObject;
 
+    private var idleTween:Tween;
     private var moveTween:Tween;
     private var bounceTween:Tween;
     
@@ -24,9 +25,6 @@ class PlayerReceiverAvatar extends ObjectAvatar
     {
         spriteContainer.removeChildren();
 
-        for(frame in Main.sheet.ChBig.frames)
-            frame.setCenterRatio(.5, 1);
-
         anim = new Anim(Main.sheet.ChBig.frames);
         anim.scale(.75);
         anim.currentFrame = 0;
@@ -36,8 +34,13 @@ class PlayerReceiverAvatar extends ObjectAvatar
         anim.y = -5 * 1.5;
         spriteContainer.addChild(anim);
 
-        spriteContainer.x = LevelAvatar.PixelsPerTile / 2;
-        spriteContainer.y = LevelAvatar.PixelsPerTile;
+        var tm = Main.inst.tweenManager;
+        idleTween = tm.sequence([
+            tm.animateTo(spriteContainer, {scaleX: 1.03, scaleY: .97}, 1, Quad.easeIn),
+            tm.animateTo(spriteContainer, {scaleX: 1, scaleY: 1}, 1, Quad.easeOut),
+        ]);
+
+        tm.delay(Utils.RandomFloat(0, .5), () -> idleTween.repeat().start()).start();
 
         Update();
     }

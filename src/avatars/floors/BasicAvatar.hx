@@ -1,5 +1,7 @@
 package avatars.floors;
 
+import h2d.Object;
+import slide.Tween;
 import h2d.Graphics;
 import h2d.Anim;
 import Utils.Dir;
@@ -12,19 +14,38 @@ class BasicAvatar extends FloorAvatar
 {
     public var gfx:GraphicsExtender;
     public var myc:Anim;
+    public var grass:Anim;
 
     public var isMyc:Bool;
+    private var mycTween:Tween;
 
     public override function SpawnSprite()
     {
         gfx = new GraphicsExtender(spriteContainer);
         Redraw();
 
-        myc = new Anim([Utils.RandomArray(Main.sheet.MycBig.frames)]);
-        myc.scale(.75);
-        addChild(myc);
+        if(Utils.Random(0, 20) >= 14)
+        {
+            grass = new Anim([Utils.RandomArray(Main.sheet.GraBig.frames)], spriteContainer);
+            grass.scale(.75);
 
-        myc.visible = false;
+            myc = new Anim([Utils.RandomArray(Main.sheet.MycBig.frames)], spriteContainer);
+            myc.scale(.75);
+            
+            myc.x = LevelAvatar.PixelsPerTile / 2;
+            myc.y = LevelAvatar.PixelsPerTile / 2;
+            grass.x = LevelAvatar.PixelsPerTile / 2;
+            grass.y = LevelAvatar.PixelsPerTile / 2;
+
+            if(Utils.Random(0, 10) >= 7)
+            {
+                myc.scaleX = -myc.scaleX;
+                grass.scaleX = -grass.scaleX;
+            }
+
+            myc.visible = false;
+            grass.visible = false;
+        }
     }
 
     public function GetColors()
@@ -65,6 +86,42 @@ class BasicAvatar extends FloorAvatar
         isMyc = floor.isMyc;
 
         if(isMyc != wasMyc)
+        {
             Redraw();
+
+            if(grass != null)
+            {
+                grass.visible = !isMyc;
+
+                if(!isMyc)
+                    AnimateGrowth(grass);
+            }
+
+            if(myc != null)
+            {
+                myc.visible = isMyc;
+
+                if(isMyc)
+                    AnimateGrowth(myc);
+            }
+        }
+    }
+
+    public function AnimateGrowth(target:Object)
+    {
+        return;
+
+        if(mycTween != null && !mycTween.isComplete)
+        {
+            mycTween.reset();
+            mycTween.stop();
+        }
+
+        var tm = Main.inst.tweenManager;
+        target.scaleY = 0;
+        mycTween = tm.sequence([
+            tm.animateTo(target, {scaleY: .75}, Utils.RandomFloat(.05, .2))
+        ]);
+        mycTween.start();
     }
 }

@@ -29,7 +29,11 @@ class Utils
             return 1;
         return 0;
     }
-    public static function Random(min:Float, max:Float)
+    public static function RandomFloat(min:Float, max:Float)
+    {
+        return Math.random() * (max - min) + min;
+    }
+    public static function Random(min:Int, max:Int)
     {
         return Math.floor(Math.random() * (max - min + 1) + min);
     }

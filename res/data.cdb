@@ -103,7 +103,7 @@
 					}
 				},
 				{
-					"id": "level03",
+					"id": "level02",
 					"width": 6,
 					"height": 7,
 					"className": "",
@@ -130,8 +130,8 @@
 					}
 				},
 				{
-					"id": "level04",
-					"width": 7,
+					"id": "level03",
+					"width": 8,
 					"height": 5,
 					"tileProps": [],
 					"layers": [],
@@ -152,18 +152,18 @@
 							}
 						]
 					},
-					"floor": "AQEBAQEBAQEBAQEBAQEBAQEAAAEBAQIBAAEBAgEBAQABAQE=",
-					"objects": "AAAAAAAAAAABAAMAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+					"floor": "AQEBAQEBAQEBAQEBAQEBAQEBAQAAAAEBAQIBAAABAQIBAQEAAAEBAQ==",
+					"objects": "AAAAAAAAAAAAAQAAAwACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
 					"className": ""
 				},
 				{
-					"id": "level05",
+					"id": "level04",
 					"width": 7,
 					"height": 6,
 					"className": "",
 					"tileProps": [],
 					"layers": [],
-					"floor": "AAEBAQABAgEBAQEBAQABAQEBAQEAAQEBAQEBAAEBAgEBAQAAAQEBAQEC",
+					"floor": "AAAAAAABAgABAQEBAQABAQEBAQEAAQEBAQEBAAEBAgEBAQAAAQEBAQEC",
 					"objects": "AAAAAAACAAAAAAAAAAAAAAMAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAgAA",
 					"props": {
 						"tileSize": 100,
@@ -184,7 +184,7 @@
 					}
 				},
 				{
-					"id": "level06",
+					"id": "level05",
 					"width": 6,
 					"height": 7,
 					"className": "",
@@ -211,7 +211,7 @@
 					}
 				},
 				{
-					"id": "level07",
+					"id": "level06",
 					"width": 8,
 					"height": 8,
 					"className": "",
@@ -238,14 +238,14 @@
 					}
 				},
 				{
-					"id": "level08",
+					"id": "level07",
 					"width": 9,
 					"height": 7,
 					"className": "",
 					"tileProps": [],
 					"layers": [],
-					"floor": "AQEBAQAAAAAAAQEBAQAAAAAAAQEBAQABAAABAgEAAAACAAABAAABAQEBAAABAAABAQEBAAABAAABAQEBAAAC",
-					"objects": "AAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAACAAAAAAAAAAAABQAAAAAAAAAAAAAAAAAA",
+					"floor": "AAABAQAAAAAAAAABAQAAAAAAAAEBAQABAAABAgEAAAACAAABAAABAQEBAAABAAABAQEBAAABAAABAQEBAAAC",
+					"objects": "AAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAACAAAAAAAAAAAABQAAAAAAAAAAAAAAAAAA",
 					"props": {
 						"tileSize": 100,
 						"layers": [
@@ -265,7 +265,7 @@
 					}
 				},
 				{
-					"id": "level09",
+					"id": "level08",
 					"width": 8,
 					"height": 8,
 					"className": "",
@@ -292,7 +292,7 @@
 					}
 				},
 				{
-					"id": "level10",
+					"id": "level09",
 					"width": 7,
 					"height": 6,
 					"className": "",
@@ -319,7 +319,7 @@
 					}
 				},
 				{
-					"id": "level11",
+					"id": "level10",
 					"width": 7,
 					"height": 7,
 					"className": "",

@@ -17,12 +17,12 @@ class NoiserAvatar extends SignalAvatar
     public override function SpawnSprite()
     {
         super.SpawnSprite();
-        
+
         anim = new Anim();
         anim.currentFrame = 0;
         anim.speed = 4;
-        anim.x = -2;
-        anim.y = -84;
+        anim.x = 20;
+        anim.y = -8;
         spriteContainer.addChild(anim);
 
         anim.adjustColor({hue: .5});
@@ -32,6 +32,7 @@ class NoiserAvatar extends SignalAvatar
 
     public override function Update()
     {
+        super.Update();
         anim.play([Main.sheet.Transmitter.frames[signal.hasSignal ? 1 : 0]]);
     }
 }

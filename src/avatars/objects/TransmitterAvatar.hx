@@ -21,8 +21,8 @@ class TransmitterAvatar extends SignalAvatar
         anim = new Anim();
         anim.currentFrame = 0;
         anim.speed = 4;
-        anim.x = -2;
-        anim.y = -84;
+        anim.x = 20;
+        anim.y = -8;
         spriteContainer.addChild(anim);
     
         Update();
@@ -30,6 +30,7 @@ class TransmitterAvatar extends SignalAvatar
 
     public override function Update()
     {
+        super.Update();
         anim.play([Main.sheet.Transmitter.frames[signal.hasSignal ? 1 : 0]]);
     }
 }
