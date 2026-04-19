@@ -24,7 +24,7 @@ class SignalAvatar extends ObjectAvatar
 
     public override function SpawnSprite()
     {
-        spriteContainer.removeChildren();
+        super.SpawnSprite();
 
         aura = new Graphics();
         aura.lineStyle(5, signal is Noiser ? 0xFF3333 : 0x7033FF, 1);

@@ -14,7 +14,7 @@ class BlockAvatar extends ObjectAvatar
 
     public override function SpawnSprite()
     {
-        spriteContainer.removeChildren();
+        super.SpawnSprite();
 
         anim = new Anim(Main.sheet.Wall.frames);
         anim.currentFrame = 0;

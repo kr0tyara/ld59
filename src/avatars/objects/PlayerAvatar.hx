@@ -56,8 +56,8 @@ class PlayerAvatar extends SignalAvatar
         }
 
         moveTween = tm.sequence([
-            tm.animateTo(spriteContainer, {scaleX: 1.15, scaleY: .85}, .08, Quad.easeOut),
-            tm.animateTo(spriteContainer, {scaleX: .95, scaleY: 1.05}, .12, Quad.easeIn),
+            tm.animateTo(spriteContainer, {scaleX: 1.1, scaleY: .9}, .08, Quad.easeOut),
+            tm.animateTo(spriteContainer, {scaleX: .98, scaleY: 1.02}, .12, Quad.easeIn),
             tm.animateTo(spriteContainer, {scaleX: 1, scaleY: 1}, .08, Quad.easeIn)
         ]);
         moveTween.start();

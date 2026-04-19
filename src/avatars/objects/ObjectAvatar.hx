@@ -1,5 +1,6 @@
 package avatars.objects;
 
+import h2d.Anim;
 import h3d.Vector;
 import h2d.Graphics;
 import entities.objects.ObjectEntity;
@@ -11,6 +12,8 @@ class ObjectAvatar extends BaseAvatar
     private var object:ObjectEntity;
     private var targetPosition:Vector;
 
+    private var shadow:Anim;
+
     public function new(prototype:ObjectEntity)
     {
         object = cast(prototype, ObjectEntity);
@@ -20,6 +23,12 @@ class ObjectAvatar extends BaseAvatar
     public override function SpawnSprite()
     {
         spriteContainer.removeChildren();
+
+        shadow = new Anim(Main.sheet.Shadow.frames);
+        shadow.x = LevelAvatar.PixelsPerTile / 2;
+        shadow.y = LevelAvatar.PixelsPerTile;
+        shadow.scaleY = .3;
+        addChildAt(shadow, 0);
     }
 
     private function SnapPosition()

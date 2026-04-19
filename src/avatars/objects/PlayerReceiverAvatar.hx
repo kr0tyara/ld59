@@ -23,7 +23,7 @@ class PlayerReceiverAvatar extends ObjectAvatar
 
     public override function SpawnSprite()
     {
-        spriteContainer.removeChildren();
+        super.SpawnSprite();
 
         anim = new Anim(Main.sheet.ChBig.frames);
         anim.scale(.75);
@@ -39,8 +39,7 @@ class PlayerReceiverAvatar extends ObjectAvatar
             tm.animateTo(spriteContainer, {scaleX: 1.03, scaleY: .97}, 1, Quad.easeIn),
             tm.animateTo(spriteContainer, {scaleX: 1, scaleY: 1}, 1, Quad.easeOut),
         ]);
-
-        tm.delay(Utils.RandomFloat(0, .5), () -> idleTween.repeat().start()).start();
+        idleTween.repeat().start();
 
         Update();
     }
