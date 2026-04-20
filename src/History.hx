@@ -125,6 +125,8 @@ class History
     {
         if(currentState - 1 < 0)
             return false;
+        
+        AudioManager.inst.Click();
 
         currentState -= 1;
         var lastState = states.pop();
@@ -140,6 +142,8 @@ class History
         if(undone.length == 0)
             return false;
 
+        AudioManager.inst.Click();
+
         currentState += 1;
         states.push(undone.pop());
 
@@ -150,6 +154,8 @@ class History
 
     public function Restart()
     {
+        AudioManager.inst.Click();
+
         for(state in states[0])
             state.entity.ApplyState(state.state);
 

@@ -16,9 +16,9 @@ class BlockAvatar extends ObjectAvatar
     {
         super.SpawnSprite();
 
-        anim = new Anim(Main.sheet.Wall.frames);
+        anim = new Anim(Main.sheet.StumpBig.frames);
+        anim.scale(.75);
         anim.currentFrame = 0;
-        anim.speed = 4;
         anim.x = -2;
         spriteContainer.addChild(anim);
     }

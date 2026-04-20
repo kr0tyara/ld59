@@ -116,6 +116,7 @@ class Level extends h2d.Object
 
     public function MovementEnd()
     {
+        AudioManager.inst.Move();
         grid.OnMovementEnd(true, false);
     }
 

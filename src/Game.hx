@@ -29,17 +29,23 @@ class Game extends h2d.Object
         ui = new LevelUI();
         addChild(ui);
 
+        AudioManager.inst.BGM();
+
         SetLevel(currentLevel);
+
+        OnResize();
     }
 
     public function update(dt:Float)
     {
+        /*
         // debug keys
         if(Key.isPressed(Key.N))
             NextLevel(true);
         if(Key.isPressed(Key.B))
             PrevLevel(true);
-
+        */
+        
         level.update(dt);
     }
 
@@ -72,8 +78,18 @@ class Game extends h2d.Object
 
         nextLevelRequested = true;
         currentLevel = kind;
+
+        if(!immediate)
+        {
+            var timer = new haxe.Timer(200);
+            timer.run = () -> 
+            {
+                AudioManager.inst.Unlock();
+                timer.stop();
+            }
+        }
         
-        var timer = new haxe.Timer(immediate ? 0 : 500);
+        var timer = new haxe.Timer(immediate ? 0 : 700);
         timer.run = () -> 
         {
             SetLevel(currentLevel);

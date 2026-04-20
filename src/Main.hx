@@ -16,6 +16,7 @@ class Main extends hxd.App
     public var tweenManager:TweenManager;
     
     private var saveManager:SaveManager;
+    private var audioManager:AudioManager;
     private var inputManager:InputManager;
     private var game:Game;
 
@@ -57,13 +58,14 @@ class Main extends hxd.App
             frame.setCenterRatio(.5, .5);
 
         font = hxd.Res.fonts.font.toFont();
-        font.resizeTo(50);
+        font.resizeTo(32);
 
         s2d.defaultSmooth = true;
 
         tweenManager = new TweenManager();
         saveManager = new SaveManager();
         inputManager = new InputManager();
+        audioManager = new AudioManager();
 
         engine.backgroundColor = 0x3b706a;
         

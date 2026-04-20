@@ -107,10 +107,6 @@ class LevelAvatar extends Object
         var y = (Main.inst.s2d.height - h * scale) / 2;
 
         var tween = tm.animateTo(this, {scaleX: scale, scaleY: scale, x: x, y: y}, 1, slide.easing.Quad.easeInOut);
-        tween.onUpdate(() -> {
-            waterContainer.x = -this.x / this.scaleX;
-            waterContainer.y = -this.y / this.scaleY;
-        });
         tween.start();
     }
 
