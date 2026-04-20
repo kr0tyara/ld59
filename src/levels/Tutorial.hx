@@ -1,5 +1,12 @@
 package levels;
 
+import h2d.Tile;
+import h2d.Bitmap;
+import h2d.Graphics;
+import h2d.filter.Outline;
+import h2d.Text;
+import h2d.Object;
+import hxd.Event;
 import entities.objects.PlayerReceiver;
 import avatars.LevelAvatar;
 import h2d.Anim;
@@ -12,17 +19,22 @@ import entities.objects.Player;
 
 class Tutorial extends Level
 {
+    private var started:Bool = false;
     private var revealed:Bool = false;
     private var revealed2:Bool = false;
 
     private var tutorial:Anim;
     private var tutorial2:Anim;
 
+    private var overlay:Object;
+
     public function new()
     {
         super(Data.LevelsKind.level00);
+
+        hxd.Window.getInstance().addEventTarget(onEvent);
     }
-        
+
     public override function Init()
     {
         super.Init();
@@ -36,7 +48,7 @@ class Tutorial extends Level
         tutorial.scale(.75);
         tutorial.speed = 0;
         tutorial.x = player.avatar.x + LevelAvatar.PixelsPerTile / 2;
-        tutorial.y = player.avatar.y - 20;
+        tutorial.y = player.avatar.y + 30;
         tutorial.alpha = 0;
         Level.avatar.etcContainer.addChild(tutorial);
 
@@ -49,10 +61,61 @@ class Tutorial extends Level
         tutorial2.alpha = 0;
         Level.avatar.etcContainer.addChild(tutorial2);
 
+        overlay = new Object();
+        overlay.x = player.avatar.x + LevelAvatar.PixelsPerTile / 2;
+        overlay.y = player.avatar.y + LevelAvatar.PixelsPerTile * 1.5;
+        Level.avatar.etcContainer.addChild(overlay);
+
+        var dark = new Bitmap(Tile.fromColor(0x000000, .3));
+        dark.x = -Main.inst.s2d.width / 2;
+        dark.y = -Main.inst.s2d.height / 2;
+        dark.width = Main.inst.s2d.width;
+        dark.height = Main.inst.s2d.height;
+        overlay.addChild(dark);
+
+        var logo = new Anim(Main.sheet.LogoBig.frames);
+        logo.scale(.7);
+        overlay.addChild(logo);
+
+        var label = new Text(Main.font);
+        label.text = 'click to start!';
+        label.textAlign = Align.Center;
+        label.y = 3;
+        overlay.addChild(label);
+        label.filter = new Outline(2);
+
+        Game.ui.visible = false;
+
+        OnResize();
+    }
+
+
+    public function onEvent(e:Event)
+    {
+        if(started)
+            return;
+
+        if(e.kind == ERelease || e.kind == EKeyUp)
+        {
+            started = true;
+            Game.ui.visible = true;
+            Start();
+        }
+    }
+
+    public function Start()
+    {
         var tm = Main.inst.tweenManager;
         
+        var player = Level.grid.signals.filter(a -> a is Player)[0];
+
         tm.sequence([
-            tm.delay(1, () -> {
+            tm.animateTo(overlay, {alpha: 0}, .2).onComplete(() -> {
+                overlay.visible = false;
+                Game.ui.visible = true;
+            }),
+
+            tm.delay(.75, () -> {
                 cast(player.avatar, PlayerAvatar).Grow();
             }),
 
@@ -61,12 +124,10 @@ class Tutorial extends Level
                 player.UpdateAvatar(false);
             }),
 
-            tm.delay(2),
+            tm.delay(1),
 
             tm.animateTo(tutorial, {alpha: 1}, .2).onComplete(() -> tutorial.speed = 1)
         ]).start();
-
-        OnResize();
     }
 
     public override function MovementEnd()
