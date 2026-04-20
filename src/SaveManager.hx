@@ -26,7 +26,12 @@ class SaveManager
 
         var firstLevel = Data.levels.all[0].id;
         var defaultSave:GameSave = {lastLevel: firstLevel, levels: new Map<Data.LevelsKind, LevelSave>(), sfxMuted: false, bgmMuted: false};
+
+        #if !ld
         save = hxd.Save.load(defaultSave, saveSlot);
+        #else
+        save = defaultSave;
+        #end
 
         if(Data.levels.get(save.lastLevel) == null)
             save.lastLevel = firstLevel;
@@ -34,7 +39,9 @@ class SaveManager
 
     public static function Save()
     {
+        #if !ld
         hxd.Save.save(save, saveSlot);
+        #end
     }
 
     public static function SetMute(mute:Bool, bgm:Bool)

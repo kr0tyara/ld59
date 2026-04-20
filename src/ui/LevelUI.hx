@@ -126,7 +126,8 @@ class LevelUI extends Object
 
     public function Settings(show:Bool)
     {
-        next.visible = show;
+        next.visible = show && Game.level.kind != Data.LevelsKind.finale;
+
         bgm.visible = show;
         sfx.visible = show;
         next.label.visible = false;
