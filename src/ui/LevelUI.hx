@@ -59,19 +59,28 @@ class LevelUI extends Object
             Game.inst.NextLevel(true);
         }
         
-        bgm = new Button(100, 100, Main.sheet.Music.frames[0]);
+        bgm = new Button(100, 100, Main.sheet.Music.frames[0], 'off');
+        bgm.label.visible = AudioManager.inst.bgmMuted;
         flow2.addChild(bgm);
+
         bgm.trueClick = (e:Event) -> {
             AudioManager.inst.Mute(!AudioManager.inst.bgmMuted, true);
             AudioManager.inst.Click();
+            bgm.label.visible = AudioManager.inst.bgmMuted;
         }
 
-        sfx = new Button(100, 100, Main.sheet.Sfx.frames[0]);
+        sfx = new Button(100, 100, Main.sheet.Sfx.frames[0], 'off');
+        sfx.label.visible = AudioManager.inst.sfxMuted;
         flow2.addChild(sfx);
         sfx.trueClick = (e:Event) -> {
             AudioManager.inst.Mute(!AudioManager.inst.sfxMuted, false);
             AudioManager.inst.Click();
+            sfx.label.visible = AudioManager.inst.sfxMuted;
         }
+
+        next.visible = false;
+        bgm.visible = false;
+        sfx.visible = false;
 
         settings = new Button(100, 100, Main.sheet.Settings.frames[0]);
         flow2.addChild(settings);
@@ -84,6 +93,8 @@ class LevelUI extends Object
 
             flow2.y = -(flow2.innerHeight - 100);
         }
+        
+        flow2.y = -(flow2.innerHeight - 100);
         
         /*
         flow.addSpacing(150 + 10);

@@ -11,7 +11,7 @@ class Button extends Interactive
 {
     private var gfx:Graphics;
     private var bitmap:Bitmap;
-    private var label:Text;
+    public var label:Text;
 
     public var trueClick:(e:hxd.Event)->Void;
 

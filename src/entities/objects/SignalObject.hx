@@ -43,7 +43,12 @@ class SignalObject extends ObjectEntity
         if(hasSignal != hadSignal)
         {
             if(!initial)
-                AudioManager.inst.Ha();
+            {
+                if(hasSignal)
+                    AudioManager.inst.Ha();
+                else
+                    AudioManager.inst.DeHa();
+            }
 
             dirty = true;
             UpdateAvatar(initial);

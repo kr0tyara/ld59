@@ -18,6 +18,7 @@ class AudioManager
 
     private var unlock:Sound;
     private var ha:Sound;
+    private var deHa:Sound;
 
     public var sfxMuted:Bool = false;
     public var bgmMuted:Bool = false;
@@ -46,12 +47,12 @@ class AudioManager
         if(bgm)
         {
             bgmMuted = mute;
-            musicGroup.volume = mute ? 0 : .5;
+            musicGroup.volume = mute ? 0 : 1;
         }
         else
         {
             sfxMuted = mute;
-            sfxGroup.volume = mute ? 0 : .75;
+            sfxGroup.volume = mute ? 0 : 1;
         }
 
         if(manual)
@@ -70,7 +71,7 @@ class AudioManager
             click.stop();
 
         click = Utils.RandomArray(clicks.filter(a -> a != click));
-        click.play(false, .4, null, sfxGroup);
+        click.play(false, .7, null, sfxGroup);
     }
 
     public function Move()
@@ -88,7 +89,7 @@ class AudioManager
             unlock.stop();
 
         unlock = hxd.Res.sfx.unlock.unlock;
-        unlock.play(false, .4, null, sfxGroup);
+        unlock.play(false, .6, null, sfxGroup);
     }
 
     public function Ha()
@@ -96,8 +97,16 @@ class AudioManager
         if(ha != null)
             ha.stop();
 
-        ha = hxd.Res.sfx.rando;
-        ha.play(false, .5, null, sfxGroup);
+        ha = hxd.Res.sfx.hypno;
+        ha.play(false, .7, null, sfxGroup);
+    }
+    public function DeHa()
+    {
+        if(deHa != null)
+            deHa.stop();
+
+        deHa = hxd.Res.sfx.dehypno;
+        deHa.play(false, .6, null, sfxGroup);
     }
 
 }
