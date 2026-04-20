@@ -38,13 +38,13 @@ class Game extends h2d.Object
 
     public function update(dt:Float)
     {
-        /*
         // debug keys
+        #if debug
         if(Key.isPressed(Key.N))
             NextLevel(true);
         if(Key.isPressed(Key.B))
             PrevLevel(true);
-        */
+        #end
         
         level.update(dt);
     }

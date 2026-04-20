@@ -52,11 +52,19 @@ class LevelUI extends Object
         flow2.verticalSpacing = 10;
         addChild(flow2);
 
-        next = new Button(100, 100, Main.sheet.Skip.frames[0]);
+        next = new Button(100, 100, Main.sheet.Skip.frames[0], 'skip?');
+        next.label.visible = false;
         flow2.addChild(next);
         next.trueClick = (e:Event) -> {
             AudioManager.inst.Click();
-            Game.inst.NextLevel(true);
+
+            if(!next.label.visible)
+                next.label.visible = true;
+            else
+            {
+                next.label.visible = false;
+                Game.inst.NextLevel(true);
+            }
         }
         
         bgm = new Button(100, 100, Main.sheet.Music.frames[0], 'off');

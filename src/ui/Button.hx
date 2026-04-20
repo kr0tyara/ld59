@@ -29,6 +29,8 @@ class Button extends Interactive
         {
             bitmap = new Bitmap(icon);
             icon.setCenterRatio(.5, .5);
+            if(txt != '')
+                icon.setCenterRatio(.5, .55);
             bitmap.x = w / 2;
             bitmap.y = h / 2;
             bitmap.scale(.5);
