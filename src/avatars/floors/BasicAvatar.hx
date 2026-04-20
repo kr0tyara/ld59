@@ -51,7 +51,7 @@ class BasicAvatar extends FloorAvatar
     public function GetColors(bottom:Bool = false)
     {
         if(bottom)
-            return [0x666610, 0x79791E];
+            return [0x525227, 0x646438];
 
         if(isMyc)
             return [0xC5ACBD, 0xB699AD];

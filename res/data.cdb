@@ -374,13 +374,13 @@
 				},
 				{
 					"id": "moscow2026",
-					"width": 12,
-					"height": 6,
+					"width": 7,
+					"height": 4,
 					"className": "",
 					"tileProps": [],
 					"layers": [],
-					"floor": "AAABAQEBAQECAAAAAAABAQEBAQEBAAAAAAABAQEBAQEBAAAAAAABAQEBAQEBAAAAAAABAQEBAQEBAAAAAAABAQEBAQEBAAAA",
-					"objects": "AAAAAAAAAAYAAAAAAAAAAAAAAAIGAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"floor": "AQEBAQEBAgEBAAEAAQEBAQEAAAEAAQECAQAAAA==",
+					"objects": "AAAAAAAAAAACAAYAAAAAAAAAAAYAAAEAAAAAAA==",
 					"props": {
 						"tileSize": 100,
 						"layers": [

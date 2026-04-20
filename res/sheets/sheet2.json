@@ -58,7 +58,7 @@
 }
 ,{
 	"filename": "GraBig0005",
-	"frame": {"x":0,"y":269,"w":117,"h":125},
+	"frame": {"x":0,"y":270,"w":117,"h":125},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":117,"h":125},
@@ -138,7 +138,7 @@
 }
 ,{
 	"filename": "MycBig0005",
-	"frame": {"x":0,"y":396,"w":106,"h":124},
+	"frame": {"x":0,"y":397,"w":106,"h":124},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":106,"h":124},
@@ -178,11 +178,11 @@
 }
 ,{
 	"filename": "NoiseBig0000",
-	"frame": {"x":0,"y":0,"w":181,"h":267},
+	"frame": {"x":0,"y":0,"w":181,"h":268},
 	"rotated": false,
 	"trimmed": false,
-	"spriteSourceSize": {"x":0,"y":0,"w":181,"h":267},
-	"sourceSize": {"w":181,"h":267}
+	"spriteSourceSize": {"x":0,"y":0,"w":181,"h":268},
+	"sourceSize": {"w":181,"h":268}
 }
 ,{
 	"filename": "Shadow0000",
