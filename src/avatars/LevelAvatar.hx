@@ -18,7 +18,7 @@ class LevelAvatar extends Object
     
     private var objectsContainer:Object;
     private var floorContainer:Object;
-    private var altFloorContainer:Object;
+    public var altFloorContainer:Object;
     
     public var waterContainer:Water;
     public var auraContainer:Aura;

@@ -21,12 +21,21 @@ class FinalTransmitterAvatar extends SignalAvatar
     
     private override function AuraShow(aura:Object, secondary:Bool = false)
     {
-        var aura = super.AuraShow(aura, secondary);
+        aura.visible = true;
+        aura.scaleX = 0;
+        aura.scaleY = 0;
 
-        if(secondary)
-            animationTime = 0.2;
+        var tm = Main.inst.tweenManager;
+        var tween = tm.sequence([
+            tm.animateTo(aura, {scaleX: 1, scaleY: 1}, animationTime, slide.easing.Quad.easeInOut),
+        ]);
 
-        return aura;
+        tween.onComplete(() -> {
+            Level.avatar.auraContainer.visible = false;
+        });
+
+        tween.start();
+        return tween;
     }
 
     public override function SpawnSprite()
