@@ -18,6 +18,7 @@ class SignalAvatar extends ObjectAvatar
 
     private var tween:Tween;
     private var tween2:Tween;
+    private var animationTime:Float = .2;
 
     public function new(prototype:ObjectEntity)
     {
@@ -48,11 +49,11 @@ class SignalAvatar extends ObjectAvatar
     {
         super.update(dt);
 
-        aura.x = x - signal.radius * LevelAvatar.PixelsPerTile * aura.scaleX;
-        aura.y = y - signal.radius * LevelAvatar.PixelsPerTile * aura.scaleY;
+        aura.x = x - (signal.radius + .5) * LevelAvatar.PixelsPerTile * aura.scaleX + LevelAvatar.PixelsPerTile / 2;
+        aura.y = y - (signal.radius + .5) * LevelAvatar.PixelsPerTile * aura.scaleY + LevelAvatar.PixelsPerTile / 2;
 
-        aura2.x = x - signal.radius * LevelAvatar.PixelsPerTile * aura2.scaleX;
-        aura2.y = y - signal.radius * LevelAvatar.PixelsPerTile * aura2.scaleY;
+        aura2.x = x - (signal.radius + .5) * LevelAvatar.PixelsPerTile * aura2.scaleX + LevelAvatar.PixelsPerTile / 2;
+        aura2.y = y - (signal.radius + .5) * LevelAvatar.PixelsPerTile * aura2.scaleY + LevelAvatar.PixelsPerTile / 2;
     }
 
     public override function Update(initial:Bool)
@@ -83,17 +84,17 @@ class SignalAvatar extends ObjectAvatar
             if(hasSignal)
             {
                 tween = AuraShow(aura);
-                tween2 = AuraShow(aura2);
+                tween2 = AuraShow(aura2, true);
             }
             else
             {
                 tween = AuraHide(aura);
-                tween2 = AuraHide(aura2);
+                tween2 = AuraHide(aura2, true);
             }
         }
     }
 
-    private function AuraShow(aura:Object)
+    private function AuraShow(aura:Object, secondary:Bool = false)
     {
         aura.visible = true;
         aura.scaleX = 0;
@@ -101,7 +102,7 @@ class SignalAvatar extends ObjectAvatar
 
         var tm = Main.inst.tweenManager;
         var tween = tm.sequence([
-            tm.animateTo(aura, {scaleX: 1, scaleY: 1}, .2),
+            tm.animateTo(aura, {scaleX: 1, scaleY: 1}, animationTime),
         ]);
 
         tween.start();
@@ -109,7 +110,7 @@ class SignalAvatar extends ObjectAvatar
         return tween;
     }
 
-    private function AuraHide(aura:Object)
+    private function AuraHide(aura:Object, secondary:Bool = false)
     {
         aura.scaleX = 1;
         aura.scaleY = 1;
@@ -117,7 +118,7 @@ class SignalAvatar extends ObjectAvatar
         var tm = Main.inst.tweenManager;
 
         var tween = tm.sequence([
-            tm.animateTo(aura, {scaleX: 0, scaleY: 0}, .2),
+            tm.animateTo(aura, {scaleX: 0, scaleY: 0}, animationTime),
         ]).onComplete(() -> {aura.visible = false;});
 
         tween.start();

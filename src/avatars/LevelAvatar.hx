@@ -69,10 +69,12 @@ class LevelAvatar extends Object
         waterContainer.Initialize();
     }
 
-    public function OnResize()
+    public function OnResize(focus:{x:Int, y:Int, w:Int, h:Int} = null)
     {
-        var w = grid.width * PixelsPerTile;
-        var h = grid.length * PixelsPerTile;
+        var x = (focus == null ? 0 : focus.x) * PixelsPerTile;
+        var y = (focus == null ? 0 : focus.y) * PixelsPerTile;
+        var w = (focus == null ? grid.width : focus.w) * PixelsPerTile;
+        var h = (focus == null ? grid.length : focus.h) * PixelsPerTile;
         
         var scaleX = Main.inst.s2d.width / (w + PixelsPerTile * 2);
         var scaleY = Main.inst.s2d.height / (h + PixelsPerTile * 2);
@@ -82,11 +84,34 @@ class LevelAvatar extends Object
         this.scaleX = scale;
         this.scaleY = scale;
 
-        this.x = (Main.inst.s2d.width - w * scale) / 2;
-        this.y = (Main.inst.s2d.height - h * scale) / 2;
+        this.x = (Main.inst.s2d.width - w * scale) / 2 - (x * scale);
+        this.y = (Main.inst.s2d.height - h * scale) / 2 - (y * scale);
 
         waterContainer.x = -this.x / scale;
         waterContainer.y = -this.y / scale;
+    }
+
+    public function PanCamera()
+    {
+        var tm = Main.inst.tweenManager;
+
+        var w = grid.width * PixelsPerTile;
+        var h = grid.length * PixelsPerTile;
+        
+        var scaleX = Main.inst.s2d.width / (w + PixelsPerTile * 2);
+        var scaleY = Main.inst.s2d.height / (h + PixelsPerTile * 2);
+        
+        var scale = Math.min(scaleX, scaleY);
+        
+        var x = (Main.inst.s2d.width - w * scale) / 2;
+        var y = (Main.inst.s2d.height - h * scale) / 2;
+
+        var tween = tm.animateTo(this, {scaleX: scale, scaleY: scale, x: x, y: y}, 1, slide.easing.Quad.easeInOut);
+        tween.onUpdate(() -> {
+            waterContainer.x = -this.x / this.scaleX;
+            waterContainer.y = -this.y / this.scaleY;
+        });
+        tween.start();
     }
 
     public function AddAvatar(avatarClass:Class<BaseAvatar>, entity:BaseEntity)

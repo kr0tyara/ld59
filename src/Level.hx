@@ -110,8 +110,13 @@ class Level extends h2d.Object
             }
 
             if(madeAnything)
-                grid.OnMovementEnd(true, false);
+                MovementEnd();
         }
+    }
+
+    public function MovementEnd()
+    {
+        grid.OnMovementEnd(true, false);
     }
 
     public function update(dt:Float)
