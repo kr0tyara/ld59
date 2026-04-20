@@ -211,14 +211,14 @@
 					}
 				},
 				{
-					"id": "level09",
+					"id": "level06",
 					"width": 7,
 					"height": 6,
 					"className": "",
 					"tileProps": [],
 					"layers": [],
 					"floor": "AAEBAQEBAAEBAQEBAgEBAgEBAQEBAAABAQEBAQAAAQIBAAAAAAEBAQAA",
-					"objects": "AAAAAAAAAAAAAAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAA",
+					"objects": "AAAAAAAAAAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAA",
 					"props": {
 						"tileSize": 100,
 						"layers": [
@@ -238,7 +238,7 @@
 					}
 				},
 				{
-					"id": "level06",
+					"id": "level07",
 					"width": 7,
 					"height": 6,
 					"className": "",
@@ -265,7 +265,7 @@
 					}
 				},
 				{
-					"id": "level07",
+					"id": "level08",
 					"width": 9,
 					"height": 7,
 					"className": "",
@@ -292,34 +292,7 @@
 					}
 				},
 				{
-					"id": "level08",
-					"width": 8,
-					"height": 8,
-					"className": "",
-					"tileProps": [],
-					"layers": [],
-					"floor": "AgEAAAAAAAABAQAAAAAAAAEBAQAAAQEBAAABAAEBAQEAAAAAAQEBAQAAAQEBAQEBAAABAQEBAQEAAAAAAAIAAA==",
-					"objects": "AAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAUAAgAAAAAAAAAAAAAAAgAAAAAAAAAAAAAABgAAAAAAAAAAAA==",
-					"props": {
-						"tileSize": 100,
-						"layers": [
-							{
-								"l": "floor",
-								"p": {
-									"alpha": 1
-								}
-							},
-							{
-								"l": "objects",
-								"p": {
-									"alpha": 1
-								}
-							}
-						]
-					}
-				},
-				{
-					"id": "level10",
+					"id": "level09",
 					"width": 6,
 					"height": 6,
 					"className": "",
@@ -346,14 +319,68 @@
 					}
 				},
 				{
+					"id": "level10",
+					"width": 8,
+					"height": 8,
+					"className": "",
+					"tileProps": [],
+					"layers": [],
+					"floor": "AgEAAAAAAAABAQAAAAAAAAEBAQAAAQEBAAABAAEBAQEAAAAAAQEBAQAAAQEBAQEBAAABAQEBAQEAAAAAAAIAAA==",
+					"objects": "AAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAUAAgAAAAAAAAAAAAAAAgAAAAAAAAAAAAAABgAAAAAAAAAAAA==",
+					"props": {
+						"tileSize": 100,
+						"layers": [
+							{
+								"l": "floor",
+								"p": {
+									"alpha": 1
+								}
+							},
+							{
+								"l": "objects",
+								"p": {
+									"alpha": 1
+								}
+							}
+						]
+					}
+				},
+				{
 					"id": "level11",
 					"width": 6,
 					"height": 9,
 					"className": "",
 					"tileProps": [],
 					"layers": [],
-					"floor": "AgAAAAAAAQABAQEAAQABAQEAAQEAAQEBAQEAAQIBAQEBAAAAAQEBAQEBAQEAAAEBAAAAAAEB",
+					"floor": "AgAAAAAAAQAAAAAAAQABAQEAAQEAAQEBAQEAAQIBAQEBAAAAAQEBAQEBAQEAAAEBAAAAAAEB",
 					"objects": "AAAAAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAAAAIAAQAAAAAAAAAAAAAAAAAAAAYAAAAAAAAA",
+					"props": {
+						"tileSize": 100,
+						"layers": [
+							{
+								"l": "floor",
+								"p": {
+									"alpha": 1
+								}
+							},
+							{
+								"l": "objects",
+								"p": {
+									"alpha": 1
+								}
+							}
+						]
+					}
+				},
+				{
+					"id": "moscow2026",
+					"width": 12,
+					"height": 6,
+					"className": "",
+					"tileProps": [],
+					"layers": [],
+					"floor": "AAABAQEBAQECAAAAAAABAQEBAQEBAAAAAAABAQEBAQEBAAAAAAABAQEBAQEBAAAAAAABAQEBAQEBAAAAAAABAQEBAQEBAAAA",
+					"objects": "AAAAAAAAAAYAAAAAAAAAAAAAAAIGAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
 					"props": {
 						"tileSize": 100,
 						"layers": [

@@ -30,7 +30,7 @@ class PlayerAvatar extends SignalAvatar
         anim.pause = true;
         anim.speed = 4;
         anim.x = 2 * 1.5;
-        anim.y = 2 * 1.5;
+        anim.y = -6 * 1.5;
         spriteContainer.addChild(anim);
 
         var tm = Main.inst.tweenManager;

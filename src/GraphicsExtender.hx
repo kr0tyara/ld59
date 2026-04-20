@@ -23,6 +23,7 @@ class GraphicsExtender extends Graphics
 			lineTo(x + Math.cos(a) * radius, y + Math.sin(a) * radius);
 		}
 		}
+
 		lineTo(x, y - radius);
 		lineTo(x + w, y - radius);
 
@@ -51,6 +52,9 @@ class GraphicsExtender extends Graphics
             lineTo(x - radius, y - radius);
         else
             corner(x, y, 180);
+
+		lineTo(x, y - radius);
+
 		flush();
 	}
 }

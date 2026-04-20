@@ -53,6 +53,8 @@ class Main extends hxd.App
             frame.setCenterRatio(.5, .5);
         for(frame in Main.sheet.GraBig.frames)
             frame.setCenterRatio(.5, .5);
+        for(frame in Main.sheet.WatBig.frames)
+            frame.setCenterRatio(.5, .5);
 
         font = hxd.Res.fonts.font.toFont();
         font.resizeTo(50);
@@ -63,7 +65,7 @@ class Main extends hxd.App
         saveManager = new SaveManager();
         inputManager = new InputManager();
 
-        engine.backgroundColor = 0x787878;
+        engine.backgroundColor = 0x3b706a;
         
         game = new Game();
         s2d.addChild(game);

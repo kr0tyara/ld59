@@ -1,8 +1,6 @@
 package avatars;
 
-import h2d.filter.Shader;
-import h2d.filter.Mask;
-import h2d.CdbLevel;
+import h2d.col.Point;
 import entities.BaseEntity;
 import entities.objects.*;
 import avatars.objects.*;
@@ -22,6 +20,7 @@ class LevelAvatar extends Object
     private var floorContainer:Object;
     private var altFloorContainer:Object;
     
+    public var waterContainer:Water;
     public var auraContainer:Aura;
 
     private var id:Int;
@@ -35,6 +34,9 @@ class LevelAvatar extends Object
         this.grid = grid;
 
         avatars = new Array<BaseAvatar>();
+
+        waterContainer = new Water();
+        addChild(waterContainer);
 
         floorContainer = new Object();
         addChild(floorContainer);
@@ -64,6 +66,7 @@ class LevelAvatar extends Object
             avatar.Initialize();
 
         auraContainer.Initialize();
+        waterContainer.Initialize();
     }
 
     public function OnResize()
@@ -81,6 +84,9 @@ class LevelAvatar extends Object
 
         this.x = (Main.inst.s2d.width - w * scale) / 2;
         this.y = (Main.inst.s2d.height - h * scale) / 2;
+
+        waterContainer.x = -this.x / scale;
+        waterContainer.y = -this.y / scale;
     }
 
     public function AddAvatar(avatarClass:Class<BaseAvatar>, entity:BaseEntity)

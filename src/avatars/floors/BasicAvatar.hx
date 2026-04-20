@@ -48,16 +48,18 @@ class BasicAvatar extends FloorAvatar
         }
     }
 
-    public function GetColors()
+    public function GetColors(bottom:Bool = false)
     {
-        var colors = [0x81CC36, 0x74AD00];
-        if(isMyc)
-            colors = [0xC5ACBD, 0xB699AD];
+        if(bottom)
+            return [0x666610, 0x79791E];
 
-        return colors;
+        if(isMyc)
+            return [0xC5ACBD, 0xB699AD];
+
+        return [0x81CC36, 0x74AD00];
     }
 
-    public function Redraw()
+    public function Neigh()
     {
         var grid = Level.grid;
 
@@ -71,10 +73,40 @@ class BasicAvatar extends FloorAvatar
         for(i => neigh in neighbours)
             dirs[i] = neigh != null && !(neigh is Hole);
 
+        return dirs;
+    }
+
+    public function Redraw()
+    {
+        var dirs = Neigh();
+
         var radius = 25;
         var colors = GetColors();
 
         gfx.clear();
+
+        if(!dirs[Dir.Down])
+        {
+            var dirs = dirs.copy();
+            dirs[Dir.Up] = true;
+
+            var colors = GetColors(true);
+
+            // water
+            gfx.beginFill(0x395C5C);
+            gfx.drawRoundedRectCorners(0, LevelAvatar.PixelsPerTile - radius, LevelAvatar.PixelsPerTile, LevelAvatar.PixelsPerTile * 5 / 8 + radius + 5, radius, dirs);
+            gfx.endFill();
+
+            gfx.beginFill(0x70B7B7);
+            gfx.drawRoundedRectCorners(0, LevelAvatar.PixelsPerTile - radius, LevelAvatar.PixelsPerTile, LevelAvatar.PixelsPerTile / 2 + radius + 5, radius - 2, dirs);
+            gfx.endFill();
+
+            // ground
+            gfx.beginFill(colors[(prototype.x + prototype.y) % colors.length]);
+            gfx.drawRoundedRectCorners(0, LevelAvatar.PixelsPerTile - radius, LevelAvatar.PixelsPerTile, LevelAvatar.PixelsPerTile / 2 + radius, radius, dirs);
+            gfx.endFill();
+        }
+
         gfx.beginFill(colors[(prototype.x + prototype.y) % colors.length]);
         gfx.drawRoundedRectCorners(0, 0, LevelAvatar.PixelsPerTile, LevelAvatar.PixelsPerTile, 25, dirs);
         gfx.endFill();
