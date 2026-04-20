@@ -12,7 +12,6 @@ class TransmitterAvatar extends SignalAvatar
     private var anim:Anim;
     
     private var idleTween:Tween;
-    private var bounceTween:Tween;
 
     public function new(prototype:ObjectEntity)
     {
@@ -49,20 +48,7 @@ class TransmitterAvatar extends SignalAvatar
 
         if(!initial && anim.currentFrame != oldFrame)
         {
-            if(bounceTween != null && !bounceTween.isComplete)
-            {
-                bounceTween.reset();
-                bounceTween.stop();
-            }
-
-            var tm = Main.inst.tweenManager;
-            bounceTween = tm.sequence([
-                tm.animateTo(spriteContainer, {scaleX: 1.1, scaleY: .9}, .1),
-                tm.animateTo(spriteContainer, {scaleX: .95, scaleY: 1.05}, .15),
-                tm.animateTo(spriteContainer, {scaleX: 1.025, scaleY: .975}, .1),
-                tm.animateTo(spriteContainer, {scaleX: 1, scaleY: 1}, .1)
-            ]);
-            bounceTween.start();
+            Bounce();
         }
     }
 }

@@ -18,7 +18,6 @@ class Finale extends Level
     {
         super.Init();
 
-        trace('This is Level 0.');
         OnResize();
     }
 

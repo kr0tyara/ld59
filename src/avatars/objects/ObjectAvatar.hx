@@ -1,5 +1,6 @@
 package avatars.objects;
 
+import slide.Tween;
 import h2d.Anim;
 import h3d.Vector;
 import h2d.Graphics;
@@ -13,6 +14,8 @@ class ObjectAvatar extends BaseAvatar
     private var targetPosition:Vector;
 
     private var shadow:Anim;
+    
+    private var bounceTween:Tween;
 
     public function new(prototype:ObjectEntity)
     {
@@ -58,5 +61,23 @@ class ObjectAvatar extends BaseAvatar
 
         this.x = movement.x;
         this.y = movement.y;
+    }
+    
+    public function Bounce()
+    {
+        if(bounceTween != null && !bounceTween.isComplete)
+        {
+            bounceTween.reset();
+            bounceTween.stop();
+        }
+
+        var tm = Main.inst.tweenManager;
+        bounceTween = tm.sequence([
+            tm.animateTo(spriteContainer, {scaleX: 1.1, scaleY: .9}, .1),
+            tm.animateTo(spriteContainer, {scaleX: .95, scaleY: 1.05}, .15),
+            tm.animateTo(spriteContainer, {scaleX: 1.025, scaleY: .975}, .1),
+            tm.animateTo(spriteContainer, {scaleX: 1, scaleY: 1}, .1)
+        ]);
+        bounceTween.start();    
     }
 }

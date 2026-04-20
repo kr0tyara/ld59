@@ -60,4 +60,22 @@ class PlayerAvatar extends SignalAvatar
         ]);
         moveTween.start();
     }
+
+    public function Grow()
+    {
+        visible = true;
+        animationTime = .6;
+
+        AudioManager.inst.Ha();
+        
+        spriteContainer.scaleY = 0;
+
+        var tm = Main.inst.tweenManager;
+        var tween = tm.sequence([
+            tm.animateTo(spriteContainer, {scaleX: .9, scaleY: 1.1}, .08, Quad.easeOut),
+            tm.animateTo(spriteContainer, {scaleX: 1.02, scaleY: .98}, .12, Quad.easeIn),
+            tm.animateTo(spriteContainer, {scaleX: 1, scaleY: 1}, .08, Quad.easeIn)
+        ]);
+        tween.start();
+    }
 }

@@ -1,7 +1,7 @@
 package avatars.objects;
 
-import slide.Tween;
 import slide.easing.*;
+import slide.Tween;
 import entities.objects.SignalObject;
 import h2d.Anim;
 import entities.objects.ObjectEntity;
@@ -13,7 +13,6 @@ class PlayerReceiverAvatar extends ObjectAvatar
 
     private var idleTween:Tween;
     private var moveTween:Tween;
-    private var bounceTween:Tween;
     
     public function new(prototype:ObjectEntity)
     {
@@ -49,20 +48,7 @@ class PlayerReceiverAvatar extends ObjectAvatar
 
         if(!initial && anim.currentFrame != oldFrame)
         {
-            if(bounceTween != null && !bounceTween.isComplete)
-            {
-                bounceTween.reset();
-                bounceTween.stop();
-            }
-
-            var tm = Main.inst.tweenManager;
-            bounceTween = tm.sequence([
-                tm.animateTo(spriteContainer, {scaleX: 1.1, scaleY: .9}, .1),
-                tm.animateTo(spriteContainer, {scaleX: .95, scaleY: 1.05}, .15),
-                tm.animateTo(spriteContainer, {scaleX: 1.025, scaleY: .975}, .1),
-                tm.animateTo(spriteContainer, {scaleX: 1, scaleY: 1}, .1)
-            ]);
-            bounceTween.start();
+            Bounce();
         }
     }
 
@@ -82,9 +68,9 @@ class PlayerReceiverAvatar extends ObjectAvatar
         }
 
         moveTween = tm.sequence([
-            tm.animateTo(spriteContainer, {scaleX: 1.1, scaleY: .9}, .1, Sine.easeOut),
-            tm.animateTo(spriteContainer, {scaleX: .98, scaleY: 1.02}, .1, Sine.easeIn),
-            tm.animateTo(spriteContainer, {scaleX: 1, scaleY: 1}, .1, Sine.easeIn)
+            tm.animateTo(spriteContainer, {scaleX: 1.1, scaleY: .9}, .12, Sine.easeOut),
+            tm.animateTo(spriteContainer, {scaleX: .98, scaleY: 1.02}, .12, Sine.easeIn),
+            tm.animateTo(spriteContainer, {scaleX: 1, scaleY: 1}, .12, Sine.easeIn)
         ]);
         moveTween.start();
     }

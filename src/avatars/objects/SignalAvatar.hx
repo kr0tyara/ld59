@@ -18,7 +18,7 @@ class SignalAvatar extends ObjectAvatar
 
     private var tween:Tween;
     private var tween2:Tween;
-    private var animationTime:Float = .2;
+    public var animationTime:Float = .2;
 
     public function new(prototype:ObjectEntity)
     {
@@ -102,7 +102,7 @@ class SignalAvatar extends ObjectAvatar
 
         var tm = Main.inst.tweenManager;
         var tween = tm.sequence([
-            tm.animateTo(aura, {scaleX: 1, scaleY: 1}, animationTime),
+            tm.animateTo(aura, {scaleX: 1, scaleY: 1}, animationTime, slide.easing.Quad.easeInOut),
         ]);
 
         tween.start();
@@ -118,7 +118,7 @@ class SignalAvatar extends ObjectAvatar
         var tm = Main.inst.tweenManager;
 
         var tween = tm.sequence([
-            tm.animateTo(aura, {scaleX: 0, scaleY: 0}, animationTime),
+            tm.animateTo(aura, {scaleX: 0, scaleY: 0}, animationTime, slide.easing.Quad.easeInOut),
         ]).onComplete(() -> {aura.visible = false;});
 
         tween.start();

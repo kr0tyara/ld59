@@ -23,6 +23,8 @@ class LevelAvatar extends Object
     public var waterContainer:Water;
     public var auraContainer:Aura;
 
+    public var etcContainer:Object;
+
     private var id:Int;
     private var grid:Grid;
 
@@ -53,6 +55,9 @@ class LevelAvatar extends Object
 
         objectsContainer = new Object();
         addChild(objectsContainer);
+
+        etcContainer = new Object();
+        addChild(etcContainer);
 
         for(entity in grid.allEntities)
             AddAvatar(entity.avatarClass, entity);

@@ -10,5 +10,6 @@ class FinaleTransmitter extends SignalObject
         radius = 30;
         sendsSignal = true;
         avatarClass = FinalTransmitterAvatar;
+        disablable = false;
     }
 }

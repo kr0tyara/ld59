@@ -1,0 +1,59 @@
+﻿{"frames": [
+
+{
+	"filename": "LogoBig0000",
+	"frame": {"x":2,"y":2,"w":505,"h":381},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":505,"h":381},
+	"sourceSize": {"w":505,"h":381}
+}
+,{
+	"filename": "TutorialBig0000",
+	"frame": {"x":509,"y":2,"w":420,"h":266},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":420,"h":266},
+	"sourceSize": {"w":420,"h":266}
+}
+,{
+	"filename": "TutorialBig0001",
+	"frame": {"x":509,"y":270,"w":420,"h":266},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":420,"h":266},
+	"sourceSize": {"w":420,"h":266}
+}
+,{
+	"filename": "TutorialBig0002",
+	"frame": {"x":2,"y":385,"w":420,"h":266},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":420,"h":266},
+	"sourceSize": {"w":420,"h":266}
+}
+,{
+	"filename": "TutorialBig0003",
+	"frame": {"x":424,"y":538,"w":420,"h":266},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":420,"h":266},
+	"sourceSize": {"w":420,"h":266}
+}
+,{
+	"filename": "TutorialBig0004",
+	"frame": {"x":509,"y":2,"w":420,"h":266},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":420,"h":266},
+	"sourceSize": {"w":420,"h":266}
+}],
+"meta": {
+	"app": "Adobe Animate",
+	"version": "18.0.1.115",
+	"image": "sheet3.png",
+	"format": "RGBA8888",
+	"size": {"w":1024,"h":1024},
+	"scale": "1"
+}
+}

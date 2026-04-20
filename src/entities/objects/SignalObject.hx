@@ -4,6 +4,7 @@ package entities.objects;
 class SignalObject extends ObjectEntity
 {
     public var sendsSignal:Bool;
+    public var disablable:Bool = true;
     public var radius:Int = 2;
 
     @:history
@@ -33,11 +34,11 @@ class SignalObject extends ObjectEntity
             return true;
         });
 
-        if(senders.filter(a -> a is Noiser).length > 0)
+        if(disablable && senders.filter(a -> a is Noiser).length > 0)
             hasSignal = false;
         else if(senders.length > 0)
             hasSignal = true;
-        else
+        else if(disablable)
             hasSignal = false;
 
         if(hasSignal != hadSignal)

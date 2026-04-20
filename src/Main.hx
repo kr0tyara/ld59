@@ -18,6 +18,7 @@ class Main extends hxd.App
     private var saveManager:SaveManager;
     private var audioManager:AudioManager;
     private var inputManager:InputManager;
+
     private var game:Game;
 
     public static var sheet:SpriteSheet;

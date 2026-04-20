@@ -64,6 +64,7 @@ class LevelUI extends Object
             {
                 next.label.visible = false;
                 Game.inst.NextLevel(true);
+                Settings(false);
             }
         }
         
@@ -86,23 +87,17 @@ class LevelUI extends Object
             sfx.label.visible = AudioManager.inst.sfxMuted;
         }
 
-        next.visible = false;
-        bgm.visible = false;
-        sfx.visible = false;
-
         settings = new Button(100, 100, Main.sheet.Settings.frames[0]);
         flow2.addChild(settings);
         settings.trueClick = (e:Event) -> {
             AudioManager.inst.Click();
 
-            next.visible = !next.visible;
-            bgm.visible = !bgm.visible;
-            sfx.visible = !sfx.visible;
+            Settings(!bgm.visible);
 
             flow2.y = -(flow2.innerHeight - 100);
         }
         
-        flow2.y = -(flow2.innerHeight - 100);
+        Settings(false);
         
         /*
         flow.addSpacing(150 + 10);
@@ -127,6 +122,16 @@ class LevelUI extends Object
         flow.addChild(next);
         next.onPush = (e:Event) -> Game.inst.NextLevel(true);
         */
+    }
+
+    public function Settings(show:Bool)
+    {
+        next.visible = show;
+        bgm.visible = show;
+        sfx.visible = show;
+        next.label.visible = false;
+
+        flow2.y = -(flow2.innerHeight - 100);
     }
 
     public function Refresh()

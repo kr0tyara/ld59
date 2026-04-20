@@ -36,7 +36,6 @@ class Level extends h2d.Object
         grid = new Grid(data);
 
         var savedLevel = SaveManager.GetLevelInfo(kind);
-        trace('level $id:\n${savedLevel.completed ? 'completed in ${savedLevel.steps} steps' : 'not completed yet'}');
     }
 
     public function Init()
@@ -130,10 +129,6 @@ class Level extends h2d.Object
     public function Complete()
     {
         SaveManager.CompleteLevel(kind, Game.history.steps);
-
-        var level = SaveManager.GetLevelInfo(kind);
-        trace('completed in ${Game.history.steps} steps (best result: ${level.steps})');
-
         Game.inst.NextLevel();
     }
 }

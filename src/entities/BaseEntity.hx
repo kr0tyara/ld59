@@ -97,7 +97,7 @@ class BaseEntity
         }
     }
 
-    private function UpdateAvatar(initial:Bool)
+    public function UpdateAvatar(initial:Bool)
     {
         if(avatar != null)
             avatar.Update(initial);
